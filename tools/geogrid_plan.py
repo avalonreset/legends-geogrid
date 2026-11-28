@@ -3,14 +3,14 @@
 
 Implements the full deterministic empirical pipeline with zero LLM guesswork and
 zero external server dependency (uses your own DataForSEO account via legends-dataforseo):
-- Stage 0: Subject intake, mode resolution, SSRF-pinned website service extraction, coastal 45-deg rim shift
+- Stage 0: Subject intake, mode resolution, SSRF-pinned website service extraction, opposing rim probes
 - Stage 1: Deterministic candidate pool generation (K <= 20; excludes keywords_for_site / unfiltered keyword_ideas)
 - Stage 2: 3-pin Google Maps competitive fingerprinting (adaptive [0.30, 0.60] fast-path vs full 3-pin deep)
 - Stage 3: Pairwise 3-pin Top-20 Jaccard (J3) & average-linkage agglomerative clustering at tau = 0.45
 - Stage 4: Demand hygiene (COLLISION, FINGERPRINT, median EST backfill) + 3-tier restricted-keyword cascade
 - Stage 5: Cluster representative selection, hard pruning gates (bypassed for is_head), 5-factor score
 - Stage 6: Greedy diminishing-returns tiering (T1=1, T2<=4 gated by ratio>=0.10 & U>=0.40, T3, PRUNED_LOW_VALUE)
-- Stage 7: Data-driven starter radius R0 = clamp(1.5 * median(dmax), 1, 25), SAB detection, water-pin clipping
+- Stage 7: Data-driven starter radius R0 = clamp(1.5 * median(dmax), 1, 25), SAB detection, full radial hex geometry
 """
 
 from __future__ import annotations
@@ -53,7 +53,6 @@ T3_MIN_RATIO = 0.02
 COLLISION_RATIO_MAX = 0.50
 SAB_HIDDEN_ADDRESS_THRESHOLD = 0.25
 SAB_P80_MILES_THRESHOLD = 8.0
-WATER_CLIPPING_THRESHOLD = 0.15
 
 GEOGRID_VALID_RINGS = (2, 3, 4, 5, 6, 7)
 
@@ -110,87 +109,6 @@ _CITY_FALLBACK_COORDS: dict[str, tuple[float, float]] = {
     "las vegas": (36.1699, -115.1398),
 }
 
-# Lightweight pure-Python coastal water polygons (lat, lng) for major US bays & ocean shelves.
-# Safe fallback: inland/unknown coordinates always return False (dry land).
-_WATER_POLYGONS: tuple[tuple[tuple[float, float], ...], ...] = (
-    # Biscayne Bay & South Florida Atlantic
-    (
-        (26.15, -80.10),
-        (25.95, -80.12),
-        (25.86, -80.175),
-        (25.79, -80.185),
-        (25.765, -80.188),
-        (25.740, -80.215),
-        (25.720, -80.242),
-        (25.690, -80.260),
-        (25.630, -80.290),
-        (25.520, -80.330),
-        (25.400, -80.330),
-        (25.400, -79.500),
-        (26.150, -79.500),
-    ),
-    # Lake Michigan east of Chicago shoreline
-    (
-        (42.20, -87.80),
-        (42.00, -87.66),
-        (41.88, -87.61),
-        (41.78, -87.56),
-        (41.70, -87.52),
-        (41.70, -86.60),
-        (42.20, -86.60),
-    ),
-    # San Francisco Bay / Pacific west of SF
-    (
-        (37.90, -122.52),
-        (37.80, -122.52),
-        (37.65, -122.50),
-        (37.65, -123.20),
-        (37.90, -123.20),
-    ),
-    # Tampa Bay water body
-    (
-        (27.93, -82.55),
-        (27.85, -82.56),
-        (27.72, -82.61),
-        (27.65, -82.55),
-        (27.76, -82.43),
-        (27.91, -82.45),
-    ),
-    # San Diego / SoCal Pacific Ocean
-    (
-        (33.10, -117.32),
-        (32.85, -117.28),
-        (32.72, -117.26),
-        (32.55, -117.13),
-        (32.55, -118.00),
-        (33.10, -118.00),
-    ),
-    # New York Bight / Lower Bay Atlantic
-    (
-        (40.58, -74.06),
-        (40.58, -73.75),
-        (40.20, -73.75),
-        (40.20, -74.00),
-    ),
-    # Boston Harbor / Massachusetts Bay
-    (
-        (42.45, -70.95),
-        (42.36, -71.03),
-        (42.25, -70.95),
-        (42.25, -70.40),
-        (42.45, -70.40),
-    ),
-    # Puget Sound west of Seattle waterfront
-    (
-        (47.75, -122.39),
-        (47.62, -122.36),
-        (47.52, -122.40),
-        (47.52, -122.51),
-        (47.75, -122.50),
-    ),
-)
-
-WaterChecker = Callable[[float, float], bool]
 PlanTransport = Callable[[str, dict[str, Any]], dict[str, Any]]
 WebsiteFetcher = Callable[[str], dict[str, Any]]
 
@@ -366,35 +284,6 @@ def _review_count_band(count: int | None) -> str:
     return "1000+"
 
 
-def _point_in_polygon(lat: float, lng: float, poly: tuple[tuple[float, float], ...]) -> bool:
-    """Ray-casting point-in-polygon test in (lat, lng) space."""
-    inside = False
-    n = len(poly)
-    j = n - 1
-    for i in range(n):
-        yi, xi = poly[i]
-        yj, xj = poly[j]
-        intersects = ((yi > lat) != (yj > lat)) and (
-            lng < (xj - xi) * (lat - yi) / ((yj - yi) if (yj - yi) != 0 else 1e-12) + xi
-        )
-        if intersects:
-            inside = not inside
-        j = i
-    return inside
-
-
-def is_point_on_water(lat: float, lng: float) -> bool:
-    """Pure-Python coastal water-polygon check with safe inland fallback (False)."""
-    lat_f = _finite_float(lat)
-    lng_f = _finite_float(lng)
-    if lat_f is None or lng_f is None:
-        return False
-    for poly in _WATER_POLYGONS:
-        if _point_in_polygon(lat_f, lng_f, poly):
-            return True
-    return False
-
-
 def haversine_miles(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     p1 = math.radians(lat1)
     p2 = math.radians(lat2)
@@ -434,33 +323,13 @@ def place_three_probe_pins(
     center_lng: float,
     *,
     rim_miles: float = RIM_DISTANCE_MILES,
-    water_checker: WaterChecker | None = None,
-) -> tuple[list[ProbePin], bool]:
-    """Place center pin plus 2 opposing rim pins (0 deg N, 180 deg S), rotating in 45 deg increments off water."""
-    is_water = water_checker or is_point_on_water
+) -> list[ProbePin]:
+    """Place center pin plus 2 opposing rim pins (0 deg N, 180 deg S) with zero water omission."""
     pins: list[ProbePin] = [ProbePin(label="c", lat=round(center_lat, 6), lng=round(center_lng, 6))]
-    used_bearings: set[int] = set()
-    any_adjusted = False
-
-    for default_bearing, base_label in ((0, "rim1"), (180, "rim2")):
-        chosen: ProbePin | None = None
-        for delta in (0, 45, -45, 90, -90, 135, -135, 180):
-            brg = (default_bearing + delta) % 360
-            if brg in used_bearings:
-                continue
-            plat, plng = offset_miles(center_lat, center_lng, rim_miles, float(brg))
-            if not is_water(plat, plng):
-                adjusted = delta != 0
-                if adjusted:
-                    any_adjusted = True
-                used_bearings.add(brg)
-                chosen = ProbePin(label=base_label, lat=plat, lng=plng, bearing_deg=float(brg), adjusted=adjusted)
-                break
-        if chosen is None:
-            plat, plng = offset_miles(center_lat, center_lng, rim_miles, float(default_bearing))
-            chosen = ProbePin(label=base_label, lat=plat, lng=plng, bearing_deg=float(default_bearing), adjusted=False)
-        pins.append(chosen)
-    return pins, any_adjusted
+    for default_bearing, base_label in ((0.0, "rim1"), (180.0, "rim2")):
+        plat, plng = offset_miles(center_lat, center_lng, rim_miles, default_bearing)
+        pins.append(ProbePin(label=base_label, lat=plat, lng=plng, bearing_deg=default_bearing, adjusted=False))
+    return pins
 
 
 def canonical_entity_id(item: dict[str, Any]) -> str:
@@ -1134,7 +1003,6 @@ def compute_geogrid_plan(
     center_lat: float,
     center_lng: float,
     probe_pins: list[ProbePin],
-    coastal_rim_adjusted: bool,
     candidates: list[str],
     maps_probes: dict[str, dict[str, list[dict[str, Any]]]],
     raw_local_demand: dict[str, dict[str, Any]],
@@ -1144,7 +1012,6 @@ def compute_geogrid_plan(
     target_cid: str | None = None,
     target_profile: dict[str, Any] | None = None,
     not_offered_terms: list[str] | None = None,
-    water_checker: WaterChecker | None = None,
     local_bare_same: set[str] | None = None,
     failed_center_candidates: set[str] | None = None,
 ) -> dict[str, Any]:
@@ -1418,7 +1285,7 @@ def compute_geogrid_plan(
             r["pruned_note"] = f"Commercial ratio {ratio_val:.3f} is below the {T3_MIN_RATIO:.2f} watchlist floor."
             pruned_recs.append(r)
 
-    # Stage 7: Starter radius R0 = clamp(1.5 * median(dmax), 1, 25), SAB detection, water-pin clipping
+    # Stage 7: Starter radius R0 = clamp(1.5 * median(dmax), 1, 25), SAB detection, full radial hex geometry
     pin_by_label = {p.label: p for p in probe_pins}
     dmax_by_pin: list[float] = []
     center_dists: list[float] = []
@@ -1459,16 +1326,8 @@ def compute_geogrid_plan(
     hex_points = geogrid_hex_points(rec_rings)
     rec_zoom = auto_zoom_for_radius(starter_radius_km)
 
-    is_water = water_checker or is_point_on_water
-    lattice = generate_hex_lattice(center_lat, center_lng, rings=rec_rings, radius_km=starter_radius_km)
-    water_pts = sum(1 for gp in lattice if is_water(gp.lat, gp.lng))
-    water_frac = round(water_pts / max(1, len(lattice)), 4)
-    land_clipping = water_frac >= WATER_CLIPPING_THRESHOLD
-
     if sab_share >= SAB_HIDDEN_ADDRESS_THRESHOLD or p80_center_miles >= SAB_P80_MILES_THRESHOLD:
         geom_class = "sab_metro"
-    elif land_clipping:
-        geom_class = "coastal_clipped"
     elif starter_radius_km <= 8.5:
         geom_class = "dense_urban"
     else:
@@ -1566,7 +1425,6 @@ def compute_geogrid_plan(
             "lat": round(center_lat, 6),
             "lng": round(center_lng, 6),
             "probe_pins_count": len(probe_pins),
-            "coastal_rim_adjusted": bool(coastal_rim_adjusted),
         },
         "head_categories": head_cats,
         "summary_metrics": {
@@ -1584,8 +1442,6 @@ def compute_geogrid_plan(
             "recommended_rings": rec_rings,
             "hex_points": hex_points,
             "recommended_zoom": rec_zoom,
-            "water_pin_fraction_unclipped": water_frac,
-            "land_clipping_recommended": land_clipping,
             "median_competitor_reach_km": median_reach_km,
             "sab_hidden_address_share": sab_share,
         },
@@ -2024,7 +1880,6 @@ def run_geogrid_plan(
     confirm_cost_usd: float = 0.0,
     transport: PlanTransport | None = None,
     website_fetcher: WebsiteFetcher | None = None,
-    water_checker: WaterChecker | None = None,
 ) -> dict[str, Any]:
     """Execute the full 7-stage deterministic planner (or return a zero-spend dry-run estimate)."""
     seed, loc, c_lat, c_lng = _validate_plan_inputs(
@@ -2153,11 +2008,7 @@ def run_geogrid_plan(
     if c_lat is None or c_lng is None:
         c_lat, c_lng = resolve_fallback_coordinates(loc, head_items)
 
-    probe_pins, coastal_rim_adjusted = place_three_probe_pins(
-        c_lat,
-        c_lng,
-        water_checker=water_checker,
-    )
+    probe_pins = place_three_probe_pins(c_lat, c_lng)
 
     # Stage 1b: Related keywords (local_pack filtered; NEVER keywords_for_site or keyword_ideas)
     related_items: list[dict[str, Any]] = []
@@ -2336,7 +2187,6 @@ def run_geogrid_plan(
         center_lat=c_lat,
         center_lng=c_lng,
         probe_pins=probe_pins,
-        coastal_rim_adjusted=coastal_rim_adjusted,
         candidates=candidates,
         maps_probes=maps_probes,
         raw_local_demand=raw_local_demand,
@@ -2346,7 +2196,6 @@ def run_geogrid_plan(
         target_cid=cid_clean,
         target_profile=target_profile,
         not_offered_terms=merged_not_offered,
-        water_checker=water_checker,
         local_bare_same=local_bare_same,
         failed_center_candidates=failed_center_candidates,
     )

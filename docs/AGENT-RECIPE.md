@@ -4,7 +4,7 @@ This recipe is the canonical agent handoff for `legends-geogrid`, loaded by the 
 
 ## 1. Zero-Credit Companion Launch & Readiness Check
 
-To open the bundled 6-mile river-clipped South Philadelphia starter study (`Cosmi's Deli`, `458` dry-land honeycomb origins, `1,170` observed profiles, all `250` `#1` winners audited) or any saved study in the browser without background daemons or open ports:
+To open the bundled 6-mile South Philadelphia starter study (`Cosmi's Deli`, `513` full circular honeycomb origins, `1,179` observed profiles, all `258` `#1` winners audited) or any saved study in the browser without background daemons or open ports:
 
 ```sh
 python tools/study.py --open
@@ -28,7 +28,7 @@ python tools/geogrid_doctor.py --dataforseo --jev --reports --basemaps --check-p
 | `python tools/competitive_collect.py --plan <plan.json> --output-dir <dir> [--execute --confirm-cost-usd <max>]` | Preview or execute circular-lattice Google Maps Standard queue collection |
 | `python tools/competitive_export.py --run-dir <dir> --output <companion-study.json> --compact` | Export collected observations into a compact `geogrid-companion/v1` dataset |
 | `python tools/business_name_review.py plan\|submit\|retrieve\|websites\|photos\|export\|attach --output-dir <dir>` | Audit `#1` competitors for GBP title discrepancies via Firecrawl/HTTP websites, provider GBP storefront/logo photos, optional `--official-streetview`, and optional `--jev` optical checks |
-| `python tools/report_builder.py --hex-study <companion-study.json> --pdf <report.pdf>` | Render the 30-layer vector topography and river-clipped Local Leaders hex PDF report |
+| `python tools/report_builder.py --hex-study <companion-study.json> --pdf <report.pdf>` | Render the 30-layer vector topography and full circular Local Leaders hex PDF report |
 | `python tools/strategy_report.py --config <report-config.json>` | Render the legacy multi-page vector Letter PDF and standalone HTML strategy report |
 
 Refer to [`STUDY-RECIPE.md`](STUDY-RECIPE.md), [`START_A_STUDY.md`](START_A_STUDY.md), and [`BUSINESS_NAME_REVIEW.md`](BUSINESS_NAME_REVIEW.md) for detailed study design and interpretation rules.

@@ -567,12 +567,11 @@ test('inland studies without land_mask_polygons keep identical elevation and rel
 })
 
 const PHILLY_URL = new URL('../src/data/cosmis-deli-philly-study.json', import.meta.url)
-test('Bundled South Philadelphia river-clipped study normalizes land_mask_polygons and computes coastline-ready layers', () => {
+test('Bundled South Philadelphia unclipped radial study has all 513 circular pins and full topographic layers', () => {
   const raw = JSON.parse(fs.readFileSync(PHILLY_URL, 'utf8'))
   const model = normalizeStudy(raw)
-  assert.equal(model.points.length, 458)
-  assert.ok(Array.isArray(model.landMaskPolygons) && model.landMaskPolygons.length === 8)
-  assert.equal(model.rawCirclePins, 513)
+  assert.equal(model.points.length, 513)
+  assert.equal(model.landMaskPolygons, undefined)
   const elev = computeElevationStack(model, 'q1', model.targetId)
   assert.equal(elev.levels.length, 30)
   const relief = computeLeaderRelief(model, 'q1')

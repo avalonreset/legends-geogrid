@@ -77,23 +77,20 @@ def _pack(
 
 
 class GeoGridPlanTests(unittest.TestCase):
-    def test_stage0_coastal_rim_shift_rotates_45_deg_off_biscayne_bay(self) -> None:
+    def test_stage0_probe_pins_never_rotate_or_clip_over_water(self) -> None:
         miami_lat, miami_lng = 25.767049, -80.1980754
-        s_lat, s_lng = gp.offset_miles(miami_lat, miami_lng, 4.0, 180.0)
-        self.assertTrue(gp.is_point_on_water(s_lat, s_lng))
+        self.assertFalse(hasattr(gp, "is_point_on_water"))
+        self.assertFalse(hasattr(gp, "WATER_CLIPPING_THRESHOLD"))
 
-        pins, adjusted = gp.place_three_probe_pins(miami_lat, miami_lng)
+        pins = gp.place_three_probe_pins(miami_lat, miami_lng)
         self.assertEqual(3, len(pins))
-        self.assertTrue(adjusted)
         self.assertEqual("c", pins[0].label)
         self.assertEqual(0.0, pins[1].bearing_deg)
         self.assertFalse(pins[1].adjusted)
-        self.assertEqual(225.0, pins[2].bearing_deg)
-        self.assertTrue(pins[2].adjusted)
-        self.assertFalse(gp.is_point_on_water(pins[2].lat, pins[2].lng))
+        self.assertEqual(180.0, pins[2].bearing_deg)
+        self.assertFalse(pins[2].adjusted)
 
-        phx_pins, phx_adj = gp.place_three_probe_pins(33.4484, -112.0740)
-        self.assertFalse(phx_adj)
+        phx_pins = gp.place_three_probe_pins(33.4484, -112.0740)
         self.assertEqual([0.0, 180.0], [p.bearing_deg for p in phx_pins[1:]])
 
     def test_stage0_ssrf_and_input_validation_guards(self) -> None:
@@ -245,10 +242,10 @@ class GeoGridPlanTests(unittest.TestCase):
         self.assertIsNone(clean_m["bail bonds"].volume)
         self.assertIn("HOLE", clean_m["bail bonds"].flags)
 
-    def test_stage3_to_7_full_scoring_pruning_tiering_and_coastal_geometry(self) -> None:
+    def test_stage3_to_7_full_scoring_pruning_tiering_and_unclipped_geometry(self) -> None:
         miami_lat, miami_lng = 25.767049, -80.1980754
-        pins, adj = gp.place_three_probe_pins(miami_lat, miami_lng)
-        self.assertTrue(adj)
+        pins = gp.place_three_probe_pins(miami_lat, miami_lng)
+        self.assertEqual([0.0, 180.0], [p.bearing_deg for p in pins[1:]])
 
         head_ids = [f"cd_{i}" for i in range(1, 21)]
         head_ids[7] = "10367868874034935802"
@@ -302,7 +299,6 @@ class GeoGridPlanTests(unittest.TestCase):
             center_lat=miami_lat,
             center_lng=miami_lng,
             probe_pins=pins,
-            coastal_rim_adjusted=adj,
             candidates=list(maps_probes.keys()),
             maps_probes=maps_probes,
             raw_local_demand=raw_local,
@@ -336,16 +332,16 @@ class GeoGridPlanTests(unittest.TestCase):
         self.assertEqual("PRUNED_LOW_VALUE", pruned_by_q["engine bay cleaning"])
 
         geom = out["recommended_geometry"]
-        self.assertEqual("coastal_clipped", geom["geometry_class"])
-        self.assertTrue(geom["land_clipping_recommended"])
-        self.assertGreaterEqual(geom["water_pin_fraction_unclipped"], 0.15)
+        self.assertEqual("dense_urban", geom["geometry_class"])
+        self.assertNotIn("land_clipping_recommended", geom)
+        self.assertNotIn("water_pin_fraction_unclipped", geom)
+        self.assertNotIn("coastal_rim_adjusted", out["center_coordinates"])
         self.assertTrue(6.0 <= geom["starter_radius_km"] <= 10.0)
         self.assertEqual(3, len(out["launch_actions"]))
 
     def test_stage7_sab_metro_and_adaptive_radius_clamp(self) -> None:
         phx_lat, phx_lng = 33.4484, -112.0740
-        pins, adj = gp.place_three_probe_pins(phx_lat, phx_lng)
-        self.assertFalse(adj)
+        pins = gp.place_three_probe_pins(phx_lat, phx_lng)
 
         far_lat, far_lng = gp.offset_miles(phx_lat, phx_lng, 15.07, 90.0)
         r1_lat, r1_lng = gp.offset_miles(pins[1].lat, pins[1].lng, 15.07, 90.0)
@@ -373,7 +369,6 @@ class GeoGridPlanTests(unittest.TestCase):
             center_lat=phx_lat,
             center_lng=phx_lng,
             probe_pins=pins,
-            coastal_rim_adjusted=False,
             candidates=["ac repair", "furnace repair"],
             maps_probes=maps_probes,
             raw_local_demand={"ac repair": {"search_volume": 4_400, "cpc_usd": 14.0}, "furnace repair": {"search_volume": 880, "cpc_usd": 12.0}},
@@ -467,7 +462,7 @@ class GeoGridPlanTests(unittest.TestCase):
 
         self.assertEqual("completed", res["status"])
         self.assertEqual("car detailing", res["tier1"]["query"])
-        self.assertTrue(res["center_coordinates"]["coastal_rim_adjusted"])
+        self.assertNotIn("coastal_rim_adjusted", res["center_coordinates"])
         self.assertIn("evidence_bundle_sha256", res["provenance"])
         # Clickstream fallback was selectively called ONLY for restricted service
         cs_calls = [p for op, p in calls if op == "keyword_demand" and p.get("include_clickstream_data")]

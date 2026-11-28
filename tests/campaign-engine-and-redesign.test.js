@@ -24,13 +24,11 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
 
 // ---------- Engine Acceptance Tests (Section 8, items 1 to 9) ----------
 
-test('1. Philadelphia river-clipped landmass components: home 291 PA pins, detached C1 167 NJ pins', () => {
+test('1. Full unclipped 513-pin South Philadelphia radial lattice has zero water clipping', () => {
   assert.equal(phillyEngine.available, true)
-  assert.equal(phillyEngine.landmass.landClipped, true)
-  assert.equal(phillyEngine.landmass.home.pins, 291)
-  const sizes = [phillyEngine.landmass.home.pins, ...phillyEngine.landmass.detached.map(d => d.pins)]
-  assert.deepEqual(sizes, [291, 167])
-  assert.equal(phillyEngine.landmass.detached[0].id, 'C1')
+  assert.equal(phillyEngine.landmass.landClipped, false)
+  assert.equal(phillyEngine.landmass.home.pins, 513)
+  assert.deepEqual(phillyEngine.landmass.detached, [])
 })
 
 test('2. Prominence index Pm matches Cosmi 2.27, POPPA WATTS 1.41, Woodrow 2.71', () => {
@@ -46,58 +44,47 @@ test('2. Prominence index Pm matches Cosmi 2.27, POPPA WATTS 1.41, Woodrow 2.71'
 })
 
 test('3. Distance-decay reach curve matches hoagie stronghold and cheesesteak 1-mile drop-off', () => {
-  assert.deepEqual(phillyEngine.reachByQuery.q1, [0.69, 0.46, 0.42, 0.16, 0.03, 0.02])
-  assert.deepEqual(phillyEngine.reachByQuery.q2, [1, 0.85, 0.73, 0.29, 0.13, 0.01])
-  assert.deepEqual(phillyEngine.reachByQuery.q3, [0.25, 0, 0, 0, 0, 0])
+  assert.deepEqual(phillyEngine.reachByQuery.q1, [0.65, 0.4, 0.37, 0.13, 0.03, 0.02])
+  assert.deepEqual(phillyEngine.reachByQuery.q2, [1, 0.88, 0.63, 0.25, 0.11, 0.01])
+  assert.deepEqual(phillyEngine.reachByQuery.q3, [0.24, 0, 0, 0, 0, 0])
 })
 
-test('4. Campaign weights and max W / strike counts match South Philly baseline', () => {
+test('4. Campaign weights and max W / strike counts match 513-pin South Philly baseline', () => {
   assert.deepEqual(CAMPAIGN_WEIGHTS, { gap: 0.40, weak: 0.25, lift: 0.20, reach: 0.15, fortress: 0.5, detached: 0.5 })
   assert.equal(phillyEngine.queries.q1.stats.maxW, 79)
-  assert.equal(phillyEngine.queries.q2.stats.maxW, 76)
+  assert.equal(phillyEngine.queries.q2.stats.maxW, 75)
   assert.equal(phillyEngine.queries.q1.stats.strikeCount, 10)
-  assert.equal(phillyEngine.queries.q2.stats.strikeCount, 3)
+  assert.equal(phillyEngine.queries.q2.stats.strikeCount, 4)
   assert.equal(phillyEngine.queries.q3.stats.strikeCount, 0)
 })
 
-test('5. Sandwich shop service_gap play: Woodrow lead holder, ahead [188, 205]', () => {
+test('5. Sandwich shop service_gap play: Woodrow lead holder, ahead [191, 212]', () => {
   const play = phillyEngine.queries.q1.plays.find(p => p.mechanism === 'service_gap')
   assert.ok(play, 'expected q1 service_gap play')
-  assert.equal(play.points, 13)
+  assert.equal(play.points, 17)
   assert.equal(play.leadHolder.name, "Woodrow's Sandwich Shop")
-  assert.deepEqual(play.leadHolder.aheadWhereBothAppear, [188, 205])
+  assert.deepEqual(play.leadHolder.aheadWhereBothAppear, [191, 212])
 })
 
-test('6. Hoagie weak_pack play: POPPA WATTS HOAGIES ahead 121 of 159', () => {
+test('6. Hoagie weak_pack play: Philly Hoagie House ahead 150 of 179 across 37 pins', () => {
   const play = phillyEngine.queries.q2.plays.find(p => p.mechanism === 'weak_pack')
   assert.ok(play, 'expected q2 weak_pack play')
-  assert.equal(play.points, 25)
-  assert.equal(play.leadHolder.name, 'POPPA WATTS HOAGIES')
-  assert.deepEqual(play.leadHolder.aheadWhereBothAppear, [121, 159])
+  assert.equal(play.points, 37)
+  assert.match(play.leadHolder.name, /Philly.s Hoagie House/)
+  assert.deepEqual(play.leadHolder.aheadWhereBothAppear, [150, 179])
 })
 
-test('7. No play contains a detached NJ pin and avoid list contains C1 with 167 pins', () => {
-  const detachedSet = new Set(phillyEngine.landmass.detached.flatMap(d => d.originIds))
-  for (const qd of Object.values(phillyEngine.queries)) {
-    for (const play of qd.plays) {
-      for (const id of play.originIds) {
-        assert.equal(detachedSet.has(id), false, `play ${play.id} must not include detached pin ${id}`)
-      }
-    }
-  }
-  for (const qId of ['q1', 'q2']) {
-    const c1Avoid = phillyEngine.queries[qId].avoid.find(a => a.kind === 'detached_landmass' && a.componentId === 'C1')
-    assert.ok(c1Avoid, `expected detached C1 avoid on ${qId}`)
-    assert.equal(c1Avoid.pins, 167)
-  }
+test('7. Out-of-reach avoid covers 496 outer cheesesteak pins and 276 outer sandwich shop pins', () => {
+  const q1Oor = phillyEngine.queries.q1.avoid.find(a => a.kind === 'out_of_reach')
+  assert.ok(q1Oor && q1Oor.pins === 276, 'expected q1 out_of_reach avoid covering 276 outer pins')
   const q3Oor = phillyEngine.queries.q3.avoid.find(a => a.kind === 'out_of_reach')
-  assert.ok(q3Oor && q3Oor.pins === 275, 'expected q3 out_of_reach avoid covering 275 outer pins')
+  assert.ok(q3Oor && q3Oor.pins === 496, 'expected q3 out_of_reach avoid covering 496 outer pins')
 })
 
-test('8. not_your_blocker contains CHEESSTEAKS on cheesesteak with 63 first places and 0 overlap', () => {
+test('8. not_your_blocker contains CHEESSTEAKS on cheesesteak with 68 first places and 0 overlap', () => {
   const njLeader = phillyEngine.queries.q3.avoid.find(a => a.kind === 'not_your_blocker' && a.title.includes('CHEESSTEAKS'))
   assert.ok(njLeader, 'CHEESSTEAKS must appear in q3 not_your_blocker avoid list')
-  assert.equal(njLeader.firstPlaces, 63)
+  assert.equal(njLeader.firstPlaces, 68)
   assert.equal(njLeader.targetTop30Overlap, 0)
 })
 
@@ -118,7 +105,7 @@ test('9. Engine output and Campaigns rail contain zero compass phrasing ("of the
   assert.match(panelHtml, /Copy Vision-Agent Campaign Brief/)
   const brief = visionAgentCampaignBrief(phillyEngine, phillyModel, 'q2')
   assert.match(brief, /vision-brief/)
-  assert.match(brief, /POPPA WATTS HOAGIES/)
+  assert.match(brief, /Philly.s Hoagie House/)
 })
 
 // ---------- Viewer & Keyword Stuffing Acceptance Tests (Section 8, items 10 to 14) ----------
@@ -187,11 +174,11 @@ test('10, 11, 12. Viewer live 5-button toolbar in Campaigns & Keyword stuffing, 
   }
 })
 
-test('13. suspectTerritory for NJ CHEESSTEAKS (cid:7184314602090042923) on q3 returns 63 first places and 0 inherit', () => {
+test('13. suspectTerritory for NJ CHEESSTEAKS (cid:7184314602090042923) on q3 returns 68 first places and 0 inherit', () => {
   const terr = suspectTerritory(phillyModel, 'cid:7184314602090042923')
   const q3 = terr.byQuery.q3
-  assert.equal(q3.firstPlaces, 63)
-  assert.ok(q3.topThree >= 63)
+  assert.equal(q3.firstPlaces, 68)
+  assert.ok(q3.topThree >= 68)
   assert.equal(q3.overlap, 0)
   assert.equal(q3.inherit, 0)
   assert.ok(q3.milesFromPrimary && q3.milesFromPrimary.min > 0)

@@ -1,4 +1,4 @@
-"""30-layer vector hypsometric topography, coastline clipping, and local leaders PDF renderer for hex_radius studies."""
+"""30-layer vector hypsometric topography and local leaders PDF renderer for hex_radius studies."""
 from __future__ import annotations
 
 import math
@@ -462,7 +462,7 @@ def _page_chrome(title: str, subtitle: str, page_num: int, total_pages: int) -> 
         f"BT 0.945 0.945 0.945 rg /F2 17 Tf 40 755 Td ({_pdf_escape(title)}) Tj ET",
         f"BT 0.620 0.620 0.620 rg /F1 8.5 Tf 40 726 Td ({_pdf_escape(subtitle)}) Tj ET",
         "0.200 0.200 0.220 RG 0.6 w 40 42 m 572 42 l S",
-        "BT 0.520 0.520 0.540 rg /F1 7.5 Tf 40 28 Td (legends-geogrid v0.3.2 | vector 30-layer topography & real coastline clipping | observational evidence) Tj ET",
+        "BT 0.520 0.520 0.540 rg /F1 7.5 Tf 40 28 Td (legends-geogrid v0.3.3 | vector 30-layer topography & full circular honeycomb | observational evidence) Tj ET",
         f"BT 0.680 0.680 0.700 rg /F2 8 Tf 525 28 Td (Page {page_num} / {total_pages}) Tj ET",
     ]
     return ops
@@ -473,19 +473,14 @@ def _topo_map_ops(
     cx: float,
     cy: float,
     plot_r: float,
-    coast_path: str,
     radius_miles: float,
 ) -> list[str]:
     paths = {k: _loops_path([chaikin_smooth(loop, 2) for loop in march_hex_contours(mesh, k + 0.5)]) for k in range(0, HEX_LEVELS + 1)}
     ops = [
-        # Deep noir ocean / chart disk
-        f"0.055 0.063 0.078 rg {circle_path(cx, cy, plot_r)} f",
+        # Deep noir chart disk covering 100% of the radial study circle
+        f"0.075 0.078 0.086 rg {circle_path(cx, cy, plot_r)} f",
         f"q {circle_path(cx, cy, plot_r)} W n",
     ]
-    if coast_path:
-        # Subtle dry-land base fill inside the circle so Biscayne Bay / ocean stays unmistakably distinct
-        ops.append(f"0.095 0.098 0.105 rg {coast_path} f*")
-        ops.append(f"q {coast_path} W* n")
 
     # 30 non-overlapping hypsometric elevation bands (even-odd outer \ inner)
     for k in range(HEX_LEVELS, 0, -1):
@@ -516,11 +511,6 @@ def _topo_map_ops(
         ops.append(f"q /GTk gs 0 0 0 RG {m.width + 2.0:.1f} w 1 j {dash} {d} S Q")
         ops.append(f"q 1 j {m.rgb[0]:.3f} {m.rgb[1]:.3f} {m.rgb[2]:.3f} RG {m.width:.1f} w {dash} {d} S Q")
 
-    if coast_path:
-        ops.append("Q")
-        # Crisp coastal hairline inside study circle
-        ops.append(f"q /GTC gs 0.490 0.827 0.988 RG 0.95 w 1 j {coast_path} S Q")
-
     ops.append("Q")  # release study circle clip
 
     # Concentric mile rings & outer study circle border
@@ -548,11 +538,10 @@ def _leaders_map_ops(
     cx: float,
     cy: float,
     plot_r: float,
-    coast_path: str,
     step_px: float,
     radius_miles: float,
 ) -> tuple[list[str], list[tuple[str, str, int, str]]]:
-    """Render vector Local Leaders territories + contested borders clipped to circle ∩ coastline."""
+    """Render vector Local Leaders territories + contested borders across 100% of the study circle."""
     wins: Counter[str] = Counter()
     names: dict[str, str] = {}
     point_winners: dict[tuple[int, int], tuple[str, float, float, dict[str, int]]] = {}
@@ -592,12 +581,9 @@ def _leaders_map_ops(
 
     cell_r = max(3.5, step_px * 0.59)
     ops = [
-        f"0.055 0.063 0.078 rg {circle_path(cx, cy, plot_r)} f",
+        f"0.075 0.078 0.086 rg {circle_path(cx, cy, plot_r)} f",
         f"q {circle_path(cx, cy, plot_r)} W n",
     ]
-    if coast_path:
-        ops.append(f"0.095 0.098 0.105 rg {coast_path} f*")
-        ops.append(f"q {coast_path} W* n")
 
     # Fill hex territory cells per #1 leader
     for (q, r), (cid, px, py, _) in point_winners.items():
@@ -631,9 +617,6 @@ def _leaders_map_ops(
                 rgb_a = hex_rgb(color_map[cid_a])
                 ops.append(f"q /GTLb gs {rgb_a[0]:.3f} {rgb_a[1]:.3f} {rgb_a[2]:.3f} RG 1.1 w {x1:.2f} {y1:.2f} m {x2:.2f} {y2:.2f} l S Q")
 
-    if coast_path:
-        ops.append("Q")
-        ops.append(f"q /GTC gs 0.490 0.827 0.988 RG 0.95 w 1 j {coast_path} S Q")
     ops.append("Q")
 
     ops.append(f"q 0.62 0.62 0.64 RG 1.0 w [4 5] 0 d {circle_path(cx, cy, plot_r)} S Q")
@@ -707,7 +690,7 @@ def build_hex_pdf(
     *,
     overwrite: bool = False,
 ) -> dict[str, Any]:
-    """Render a multi-page vector 30-layer topography + coastline + local leaders PDF from a hex_radius study."""
+    """Render a multi-page vector 30-layer topography + local leaders PDF from a hex_radius study."""
     import json
     from local_heatmap_poc import _safe_local_path
 
@@ -752,7 +735,6 @@ def build_hex_pdf(
 
     radius_miles = radius_km / MILE_KM
     step = int((sampling.get("hex") or {}).get("step") or 1)
-    land_polys = study.get("land_mask_polygons") or study.get("landMaskPolygons") or study_meta.get("land_mask_polygons") or []
 
     total_pages = 1 + len(lanes) + 1
     page_streams: list[str] = []
@@ -765,10 +747,10 @@ def build_hex_pdf(
         total_pages,
     )
     p1.append(
-        f"BT 0.88 0.88 0.90 rg /F2 11 Tf 40 694 Td (Study Footprint & Coastline Geometry) Tj ET"
+        "BT 0.88 0.88 0.90 rg /F2 11 Tf 40 694 Td (Study Footprint & Radial Hexagonal Geometry) Tj ET"
     )
     p1.append(
-        f"BT 0.72 0.72 0.75 rg /F1 9.5 Tf 40 676 Td (Radius: {radius_miles:.2f} mi ({radius_km:.2f} km) | Hex spacing: {spacing_km / MILE_KM:.2f} mi | Dry-land origins: {len(points)} | Land polygons: {len(land_polys)}) Tj ET"
+        f"BT 0.72 0.72 0.75 rg /F1 9.5 Tf 40 676 Td (Radius: {radius_miles:.2f} mi ({radius_km:.2f} km) | Hex spacing: {spacing_km / MILE_KM:.2f} mi | Radial hex origins: {len(points)} | Coverage: 100% full circle) Tj ET"
     )
     p1.append(
         "BT 0.88 0.88 0.90 rg /F2 11 Tf 40 640 Td (Visibility Summary by Query (Depth 30)) Tj ET"
@@ -805,7 +787,7 @@ def build_hex_pdf(
         "1. Every single Google Maps rank (1 through 30) draws its own smooth topographic elevation band.",
         "2. Tightly packed contour lines indicate steep rank cliffs; wide plateaus show stable territory.",
         "3. Bold index contours mark #1 Crown (Cyan), 3-Pack (Emerald), Page 1 (Gold), Page 2 (Red), Page 3 (Burgundy).",
-        "4. All contours and leader territories are clipped strictly to the study circle and real OSM coastline.",
+        "4. All contours and leader territories cover 100% of radial hexagonal pins inside the study circle.",
     ]
     gy = 460
     for line in guide_lines:
@@ -816,7 +798,6 @@ def build_hex_pdf(
     # Map viewport shared across query pages & local leaders page
     map_cx, map_cy, plot_r = 306.0, 440.0, 224.0
     project_fn = _make_circle_projector(anchor_lat, anchor_lng, radius_km, map_cx, map_cy, plot_r)
-    coast_path = coastline_clip_path(land_polys, project_fn)
     est_rings = max(1, min(HEX_MAX_MESH_RINGS, round(radius_km / spacing_km)))
     step_px = plot_r / float(est_rings)
     fallback_aff = ([step_px, step_px * 0.5, map_cx], [0.0, step_px * math.sqrt(3.0) / 2.0, map_cy])
@@ -861,11 +842,11 @@ def build_hex_pdf(
         mesh = build_hex_topo_mesh(samples, fallback_aff, max_rings=HEX_MAX_MESH_RINGS)
         ops = _page_chrome(
             f"Rank Topography: {qname}",
-            f"{biz_name} | #1: {t1} | 3-Pack: {t3} | Page 1 (1-10): {t10} | Top 30: {t30} of {len(points)} dry-land pins",
+            f"{biz_name} | #1: {t1} | 3-Pack: {t3} | Page 1 (1-10): {t10} | Top 30: {t30} of {len(points)} radial hex pins",
             idx,
             total_pages,
         )
-        ops.extend(_topo_map_ops(mesh, map_cx, map_cy, plot_r, coast_path, radius_miles))
+        ops.extend(_topo_map_ops(mesh, map_cx, map_cy, plot_r, radius_miles))
 
         # Crisp bottom legend
         lx = 44.0
@@ -874,7 +855,7 @@ def build_hex_pdf(
             ops.append(f"BT 0.85 0.85 0.87 rg /F1 8 Tf {lx + 14:.1f} 174 Td ({_pdf_escape(m.label)}) Tj ET")
             lx += 106.0
         ops.append(
-            f"BT 0.62 0.62 0.65 rg /F1 8 Tf 44 150 Td (Centered on target star ({anchor_lat:.5f}, {anchor_lng:.5f}). Clipped to {radius_miles:.1f} mi circle and {len(land_polys)} coastline polygons.) Tj ET"
+            f"BT 0.62 0.62 0.65 rg /F1 8 Tf 44 150 Td (Centered on target star ({anchor_lat:.5f}, {anchor_lng:.5f}). Full {radius_miles:.1f} mi radial hexagonal circle ({len(points)} pins).) Tj ET"
         )
         page_streams.append("\n".join(ops))
 
@@ -888,7 +869,6 @@ def build_hex_pdf(
         map_cx,
         map_cy,
         plot_r,
-        coast_path,
         step_px,
         radius_miles,
     )
@@ -923,6 +903,5 @@ def build_hex_pdf(
         "bytes": len(pdf_bytes),
         "geometry": geometry,
         "queries": [str(l.get("query") or l.get("lane_id")) for l in lanes],
-        "land_mask_polygons": len(land_polys),
         "points": len(points),
     }

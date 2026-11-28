@@ -56,15 +56,15 @@ The refresh passes 174 tests and four offline PDF workflows. The version and rel
 - There are no background daemons, historical trend charts, multi-user accounts, hosted service, or support SLA.
 - Scans represent bounded point observations, not certified market coverage or guaranteed ranking predictions.
 
-## Starter case study dataset (v0.3.0)
+## Starter case study dataset (v0.3.3)
 
-The bundled Cosmi's Deli starter case study (`src/data/cosmis-deli-philly-study.json`, `src/data/cosmis-deli-philly-campaign-research.json`, `src/data/cosmis-deli-philly-name-review.json`, and `examples/cosmis-deli-philly/report/report.pdf`) is a complete v0.3.0 South Philadelphia study for `Cosmi's Deli` (`1501 S 8th St, Philadelphia, PA 19147`, CID `16185332969118112427`), collected November 25, 2026:
+The bundled Cosmi's Deli starter case study (`src/data/cosmis-deli-philly-study.json`, `src/data/cosmis-deli-philly-campaign-research.json`, `src/data/cosmis-deli-philly-name-review.json`, and `examples/cosmis-deli-philly/report/report.pdf`) is a complete v0.3.3 South Philadelphia study for `Cosmi's Deli` (`1501 S 8th St, Philadelphia, PA 19147`, CID `16185332969118112427`), with 100% full circular honeycomb coverage:
 
-- Footprint: `6.0-mile` radius, `0.5-mile` uniform circular honeycomb (`hex_radius`), `458` dry-land pins clipped against 8 OSM Delaware and Schuylkill river polygons (`291` Pennsylvania home-landmass pins, `167` detached New Jersey pins).
-- Queries (3 distinct themes): `sandwich shop`, `hoagie`, and `cheesesteak` (`1,374` shared search observations at `depth = 30`, `1,170` observed business profiles).
-- Campaigns: 4 grounded agent campaign plans + 5 avoid zones (including detached New Jersey landmass and Point Breeze / PES Refinery non-serviceable industrial tract).
-- Business-name review: all `250` first-place winning profiles audited (`Pending 0`) with live GBP profile refreshes, website captures, GBP storefront/logo photos, and official keyless Street View links (`14` corroborated discrepancies).
-- Completed report: 5-page 30-layer vector-hex PDF (`examples/cosmis-deli-philly/report/report.pdf`) with marching-squares rank topography and river-clipped Local Leaders hex grid.
+- Footprint: `6.0-mile` radius, `0.5-mile` uniform radial hexagonal honeycomb (`hex_radius`), `513` circular pins (100% coverage inside the radius, zero water pins dropped).
+- Queries (3 distinct themes): `sandwich shop`, `hoagie`, and `cheesesteak` (`1,539` shared search observations at `depth = 30`, `1,179` observed business profiles).
+- Campaigns: 4 grounded agent campaign plans + 5 avoid zones (including cosmetic geographic highlights for New Jersey across the Delaware River and the Point Breeze / PES Refinery non-serviceable industrial tract).
+- Business-name review: all `258` first-place winning profiles audited (`Pending 0`) with live GBP profile refreshes, website captures, GBP storefront/logo photos, and official keyless Street View links (`15` corroborated discrepancies).
+- Completed report: 5-page 30-layer vector-hex PDF (`examples/cosmis-deli-philly/report/report.pdf`) with marching-squares rank topography and full circular Local Leaders hex grid.
 
 It is a saved demonstration snapshot, not a live real-time ranking claim.
 

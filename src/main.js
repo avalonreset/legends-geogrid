@@ -318,7 +318,7 @@ function activeGrid() {
   if (state.dataset === 'simulation') {
     return makeSimulation(state.gridSize, state.shape)
   }
-  return gridFromStudy(starterStudy, 'q1', null, 25, 'Real DataForSEO 6-mile South Philadelphia honeycomb study', 'Saved DataForSEO Standard Queue receipt - 458 river-clipped origins')
+  return gridFromStudy(starterStudy, 'q1', null, 25, 'Real DataForSEO 6-mile South Philadelphia honeycomb study', 'Saved DataForSEO Standard Queue receipt - 513 radial honeycomb origins')
 }
 
 function activeProject() {
@@ -327,8 +327,8 @@ function activeProject() {
       kind: 'Real paid proof project',
       name: "Cosmi's Deli 6-mile South Philadelphia honeycomb starter study",
       badge: 'Real paid rank data',
-      scope: '458 dry-land origins · 3 queries',
-      note: 'This is the 458-coordinate Standard Queue honeycomb scan (0.5-mile spacing, 6.0-mile radius, OSM river clipped). The browser reuses the saved study and does not spend again.',
+      scope: '513 radial honeycomb origins · 3 queries',
+      note: 'This is the 513-coordinate Standard Queue honeycomb scan (0.5-mile spacing, 6.0-mile radius, 100% circular coverage). The browser reuses the saved study and does not spend again.',
       plannerNote: 'This is the showpiece starter scan. Use the planner to estimate bulk spend before approving any prospect list.',
     }
   }

@@ -27,8 +27,8 @@ class HexTopoPdfReportTests(unittest.TestCase):
             self.assertEqual("ok", receipt["status"])
             self.assertEqual("hex_radius", receipt["geometry"])
             self.assertEqual(5, receipt["pages"])  # cover + 3 queries + local leaders
-            self.assertEqual(8, receipt["land_mask_polygons"])
-            self.assertEqual(458, receipt["points"])
+            self.assertNotIn("land_mask_polygons", receipt)
+            self.assertEqual(513, receipt["points"])
             self.assertGreater(receipt["bytes"], 5000)
 
             raw = out_pdf.read_bytes()

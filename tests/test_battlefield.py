@@ -424,7 +424,7 @@ class BattlefieldEngineTests(unittest.TestCase):
         _assert_no_em_dash(self, model)
 
         self.assertEqual(3, len(model["lanes"]))
-        self.assertEqual(458, len(model["points"]))
+        self.assertEqual(513, len(model["points"]))
         self.assertEqual(11, len(model["factions"]))
 
         target = model["target_faction"]
@@ -433,7 +433,7 @@ class BattlefieldEngineTests(unittest.TestCase):
 
         fow = model["campaign_orders"]["fog_of_war_summary"]
         self.assertEqual(
-            458,
+            513,
             fow["cleared_citadel_tiles"]
             + fow["contested_vision_tiles"]
             + fow["suppressed_tiles"]
@@ -471,7 +471,7 @@ class BattlefieldEngineTests(unittest.TestCase):
             saved_model = json.loads(model_file.read_text(encoding="utf-8"))
             _assert_no_em_dash(self, saved_model)
             self.assertEqual(3, saved_model["grid"]["total_lanes"])
-            self.assertEqual(458, saved_model["grid"]["total_points"])
+            self.assertEqual(513, saved_model["grid"]["total_points"])
 
     def test_battlefield_console_escapes_title_and_script_json(self) -> None:
         import battlefield_console

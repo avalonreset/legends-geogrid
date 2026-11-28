@@ -9,20 +9,20 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-ff0000?style=flat-square&labelColor=000000)](#reference)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff0000?style=flat-square&labelColor=000000)](LICENSE)
 
-Cosmi's Deli ranks in the top three at 38 of 458 dry-land search points around South Philadelphia for `hoagie`, 7 for `sandwich shop`, and 2 for `cheesesteak`. Ask a single-point rank tracker where that business stands on Google Maps and it gives you one number that hides the other 457 neighborhoods.
+Cosmi's Deli ranks in the top three at 38 of 513 search points around South Philadelphia for `hoagie`, 7 for `sandwich shop`, and 2 for `cheesesteak`. Ask a single-point rank tracker where that business stands on Google Maps and it gives you one number that hides the other 512 neighborhoods.
 
 <br>
 
 <p align="center">
-  <img src="assets/hero-voronoi-territory.webp" width="100%" alt="legends-geogrid Local Leaders circular Voronoi territory map: 142 first-place Google Maps winners across 458 river-clipped dry-land search points around South Philadelphia">
+  <img src="assets/hero-voronoi-territory.webp" width="100%" alt="legends-geogrid Local Leaders circular Voronoi territory map: 149 first-place Google Maps winners across all 513 radial hexagonal search points around South Philadelphia">
 </p>
-<p align="center"><sub><strong>142 first-place Google Maps winners across 458 dry-land origins</strong> (Cosmi's Deli, <code>sandwich shop</code>, 6-mile radial hexagonal lattice clipped to the Delaware and Schuylkill rivers). Every territory boundary, contour ring, and river bank is measured public data you can open locally for $0.</sub></p>
+<p align="center"><sub><strong>149 first-place Google Maps winners across all 513 radial hex origins</strong> (Cosmi's Deli, <code>sandwich shop</code>, 6-mile radial hexagonal lattice with 100% circular coverage). Every territory boundary and contour ring is measured public data you can open locally for $0.</sub></p>
 
 <br>
 
 **The human is the controller. The agents do the operating.**
 
-`legends-geogrid` turns your coding agent into a local rank tracker, coastline-clipped **radial hexagonal lattice** Google Maps engine, storefront signage and branding auditor, and 30-layer vector-hex PDF strategy studio. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 458-point river-clipped South Philadelphia study opens in your browser with no API keys and zero spend.
+`legends-geogrid` turns your coding agent into a local rank tracker, **radial hexagonal lattice** Google Maps engine, storefront signage and branding auditor, and 30-layer vector-hex PDF strategy studio. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
 
 **Specification & local visibility guide:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit)
 
@@ -35,7 +35,7 @@ sandwich shop study so I can explore it without spending credits.
 
 <p align="center"><img src="assets/cards/r1/slot-2-three-pillars.svg" width="100%" alt="Three pillars of legends-geogrid: 01 Radial hexagonal lattice, 02 Interactive and PDF studio, and 03 Street View signage audit"></p>
 
-[Plain english](#hand-this-local-seo-tool-to-your-agent-in-plain-english) · [458 ranks](#you-do-not-have-a-rank-you-have-458-of-them) · [Measurement honesty](#a-google-maps-rank-checker-has-to-show-its-measurements) · [In the box](#in-the-box) · [Views & viewer](#views) · [Cost](#cost) · [Boundaries](#boundaries) · [FAQ](#faq) · [Reference](#reference)
+[Plain english](#hand-this-local-seo-tool-to-your-agent-in-plain-english) · [513 ranks](#you-do-not-have-a-rank-you-have-513-of-them) · [Measurement honesty](#a-google-maps-rank-checker-has-to-show-its-measurements) · [In the box](#in-the-box) · [Views & viewer](#views) · [Cost](#cost) · [Boundaries](#boundaries) · [FAQ](#faq) · [Reference](#reference)
 
 ---
 
@@ -47,7 +47,7 @@ None of this asks you to memorize command flags. You describe what you want in p
 
 Start with the free part. Say **"Open the bundled South Philly study"** and your agent builds one self-contained HTML file and opens it in your browser, with no server running, no port open, and no account anywhere.
 
-Then name a business. Your agent reads its website, its public Google Business Profile, and live search demand, and comes back with a proposal: the 3 to 5 search themes it would study, the circular river-clipped honeycomb of points, and the exact dollar cost ceiling.
+Then name a business. Your agent reads its website, its public Google Business Profile, and live search demand, and comes back with a proposal: the 3 to 5 search themes it would study, the full circular honeycomb of points, and the exact dollar cost ceiling.
 
 Nothing is bought until you approve that proposal. After you do, the points are collected at raw provider rates, every response is cached on your disk with SHA-256 verification, and an interrupted run resumes from its local ledger without paying twice.
 
@@ -55,7 +55,7 @@ If you have ever had to explain why a business looks number one from its own fro
 
 ---
 
-## You do not have a rank. You have 458 of them
+## You do not have a rank. You have 513 of them
 
 Stand at the front counter of a sandwich shop on South 8th Street in Philadelphia and search for `hoagie`. Now walk ten blocks, run the same search for `sandwich shop` or `cheesesteak`, and a completely different list comes back.
 
@@ -63,16 +63,16 @@ Ask where a business ranks on Google Maps and the only accurate answer is two mo
 
 Google answers a map search from the coordinate where the searcher is standing. Change two words in the query and the list shifts again.
 
-The study bundled with `legends-geogrid v0.3.0` measured that around one real South Philadelphia deli using public Google Maps results. Cosmi's Deli sits at 1501 S 8th St, and 458 dry-land search points surround it on a 6-mile circular honeycomb (0.5-mile spacing, clipped against 8 OSM Delaware and Schuylkill river polygons so zero budget is wasted scanning open water), each running three searches thirty results deep.
+The study bundled with `legends-geogrid v0.3.3` measured that around one real South Philadelphia deli using public Google Maps results. Cosmi's Deli sits at 1501 S 8th St, and all 513 search points surround it on a complete 6-mile circular honeycomb (0.5-mile spacing, 100% circular coverage with zero water pins dropped), each running three searches thirty results deep.
 
-For `hoagie`, Cosmi's Deli holds 13 first-place wins, 38 top-three pins, and 142 top-ten pins. For `sandwich shop` in the exact same neighborhoods, top-three drops to 7. For `cheesesteak`, visibility collapses past 1 mile (only 2 top-three pins).
+For `hoagie`, Cosmi's Deli holds 13 first-place wins, 38 top-three pins, and 149 top-ten pins. For `sandwich shop` in the exact same neighborhoods, top-three drops to 7. For `cheesesteak`, visibility collapses past 1 mile (only 2 top-three pins).
 
 <br>
 
 <p align="center">
-  <img src="assets/hero-topography-hoagie.webp" width="100%" alt="30-layer marching-squares rank topography for hoagie around Cosmi's Deli in South Philadelphia, river-clipped to 458 dry-land origins">
+  <img src="assets/hero-topography-hoagie.webp" width="100%" alt="30-layer marching-squares rank topography for hoagie around Cosmi's Deli in South Philadelphia across all 513 radial hexagonal origins">
 </p>
-<p align="center"><sub><strong>30-layer marching-squares rank topography for <code>hoagie</code></strong> (13 #1 crown wins in cyan, 38 three-pack pins in emerald, 142 Page 1 pins in gold, fading to Page 3 crimson), river-clipped to the Delaware and Schuylkill. Packed contour lines expose steep ranking cliffs street by street.</sub></p>
+<p align="center"><sub><strong>30-layer marching-squares rank topography for <code>hoagie</code></strong> (13 #1 crown wins in cyan, 38 three-pack pins in emerald, 149 Page 1 pins in gold, fading to Page 3 crimson) across all 513 radial hex origins. Packed contour lines expose steep ranking cliffs street by street.</sub></p>
 
 <br>
 
@@ -81,13 +81,13 @@ So which one is its rank? Any single number has to pick one of those maps and th
 <br>
 
 <p align="center">
-  <img src="assets/companion-rankings.webp" width="100%" alt="Interactive Rankings studio: 30-layer rank topography, 6-point home star, and 1,170 observed Google Maps profiles for Cosmi's Deli">
+  <img src="assets/companion-rankings.webp" width="100%" alt="Interactive Rankings studio: 30-layer rank topography, 6-point home star, and 1,179 observed Google Maps profiles for Cosmi's Deli">
 </p>
-<p align="center"><sub><strong>Interactive Rankings studio:</strong> full 30-layer rank topography with independent <code>topography</code>, <code>triangles</code>, <code>pins</code>, and <code>rings</code> toggles alongside all 1,170 observed Google Maps profiles. Click any rival in the right rail to recolor the entire map to their footprint.</sub></p>
+<p align="center"><sub><strong>Interactive Rankings studio:</strong> full 30-layer rank topography with independent <code>topography</code>, <code>triangles</code>, <code>pins</code>, and <code>rings</code> toggles alongside all 1,179 observed Google Maps profiles. Click any rival in the right rail to recolor the entire map to their footprint.</sub></p>
 
 <br>
 
-<p align="center"><img src="assets/cards/r1/slot-4-circular-vs-square.svg" width="100%" alt="Why square rank grids waste budget and distort local rank: Legacy Square Grid (+41.4% corner stretch, 21.5% wasted corner area, diagonal blind spots) versus Radial Hexagonal Lattice in legends-geogrid (39.5% fewer pins for equal blind-spot accuracy, 52.3% fewer with river clipping)"></p>
+<p align="center"><img src="assets/cards/r1/slot-4-circular-vs-square.svg" width="100%" alt="Why square rank grids waste budget and distort local rank: Legacy Square Grid (+41.4% corner stretch, 21.5% wasted corner area, diagonal blind spots) versus Radial Hexagonal Lattice in legends-geogrid (39.5% fewer pins for equal blind-spot accuracy, zero dead square corners, 100% complete circular coverage)"></p>
 
 ### Why paying for square rank grids is a geometric tax
 
@@ -95,7 +95,7 @@ Every major local SEO SaaS tool still sells you **square coordinate grids** beca
 
 - **21.5% of every square grid is wasted corner deadweight.** The four corners of a square sit **41.4% farther** (`sqrt(2)`) from your storefront than the north, south, east, and west edges. More than 1 in 5 pins you pay for sits outside your actual target radius in distant corner zip codes, dragging down your average rank and Share of Local Voice with irrelevant outer-ring noise.
 - **Square grids have +41.4% diagonal blind spots.** Each interior pin in a square grid has only 4 close neighbors; diagonal neighbors sit 41.4% farther apart, leaving uneven blind pockets between diagonal pins (worst-case blind spot `0.707s`). In a **radial hexagonal lattice** (circular honeycomb), every interior pin has **6 equidistant neighbors at 60-degree symmetry**, cutting the worst-case blind spot by **18.4%** at the same spacing (`0.577s`) or **12.3%** at the same pin density.
-- **39.5% fewer pins for the exact same blind-spot accuracy (52.3% fewer with river clipping).** By Kershner's optimal 2D covering theorem, hexagonal packing requires **23.0% fewer pins** than a square grid to guarantee the exact same maximum blind-spot distance inside the same area. Combine circular radius clipping (**21.5% dead corners cut**) with hexagonal packing (**23.0% fewer pins**), and a radial hexagonal lattice needs **39.5% fewer pins** for equal worst-case accuracy. Add OSM coastline and river clipping so you never pay to scan open water, and the gap becomes brutal: matching the `0.289 mi` worst-case blind spot of our **458-pin** South Philadelphia river-clipped radial hex study (`$0.82` wholesale for 3 searches) would require a **31x31 unclipped square grid (961 pins)**, more than double the API calls.
+- **39.5% fewer pins for the exact same blind-spot accuracy with 100% complete circular coverage.** By Kershner's optimal 2D covering theorem, hexagonal packing requires **23.0% fewer pins** than a square grid to guarantee the exact same maximum blind-spot distance inside the same area. Combine circular radius clipping (**21.5% dead corners cut**) with hexagonal packing (**23.0% fewer pins**), and a radial hexagonal lattice needs **39.5% fewer pins** for equal worst-case accuracy with zero dead square corners. Matching the `0.289 mi` worst-case blind spot of our full **513-pin** South Philadelphia radial hex study (`$0.92` wholesale for 3 searches) would require a **31x31 square grid (961 pins)**, nearly double the API calls.
 - **Nested halving ladder without paying twice.** `tools/hex_sampling.py` refines spacing on a halving ladder (`4 -> 2 -> 1 -> 0.5 mi`) where every coarse coordinate stays an exact subset of the finer rung, so zooming in on a contested corridor reuses 100% of your existing scans instead of re-buying the whole map.
 
 The searches are selected as carefully as the coordinates. A study covers 3 to 5 researched themes with one representative query each, chosen from the business's website, its public Google profile, and real search demand, never padded with synonyms.
@@ -130,23 +130,23 @@ Finished studies open as a full-screen local web studio with zero server running
 
 ### Local Leaders: every first-place winner mapped across the honeycomb
 
-**Local Leaders** maps who holds `#1` in every pocket of the territory with high-contrast rival hues, outside-circle base connectors, live search across all 142 first-place winners, and double-click territory framing.
+**Local Leaders** maps who holds `#1` in every pocket of the territory with high-contrast rival hues, outside-circle base connectors, live search across all 149 first-place winners, and double-click territory framing.
 
 <p align="center">
-  <img src="assets/companion-local-leaders.webp" width="100%" alt="Local leaders studio view: 142 first-place winners shown as colored Voronoi territories across 458 river-clipped South Philadelphia search points">
+  <img src="assets/companion-local-leaders.webp" width="100%" alt="Local leaders studio view: 149 first-place winners shown as colored Voronoi territories across all 513 South Philadelphia search points">
 </p>
-<p align="center"><sub><strong>Local Leaders view:</strong> 142 first-place winners across 458 of 458 dry-land pins (<code>sandwich shop</code>), with searchable leader rail and outside-circle base connectors.</sub></p>
+<p align="center"><sub><strong>Local Leaders view:</strong> 149 first-place winners across 513 of 513 radial hex pins (<code>sandwich shop</code>), with searchable leader rail and outside-circle base connectors.</sub></p>
 
 <br>
 
 ### Campaigns: Winnability relief, flip seams, and Where not to spend
 
-**Campaigns** ranks winnable home-landmass plays (**Winnability relief** contours, smooth weighted **Flip seams**, **Service gap** pockets, and **Weak pack** blockers) while isolating **Where not to spend** avoid zones such as detached landmasses across rivers, entrenched high-review fortresses, and non-residential refinery or industrial tracts.
+**Campaigns** ranks winnable territory plays (**Winnability relief** contours, smooth weighted **Flip seams**, **Service gap** pockets, and **Weak pack** blockers) while visually highlighting **Where not to spend** avoid zones such as corridors across rivers, entrenched high-review fortresses, and non-residential refinery or industrial tracts without dropping any pin from the underlying dataset.
 
 <p align="center">
   <img src="assets/companion-campaigns.webp" width="100%" alt="Campaigns studio view: Winnability relief contours, flip seams, prioritized plays, and Where not to spend avoid zones for Cosmi's Deli">
 </p>
-<p align="center"><sub><strong>Campaigns view:</strong> gold Winnability relief strike zones, cyan Hold (1-3) core, and 73 filtered <code>Where not to spend</code> avoid pins including the Point Breeze / PES Refinery tract and 167 detached New Jersey pins across the Delaware River.</sub></p>
+<p align="center"><sub><strong>Campaigns view:</strong> gold Winnability relief strike zones, cyan Hold (1-3) core, and visually highlighted <code>Where not to spend</code> avoid zones including the Point Breeze / PES Refinery tract and the New Jersey corridor across the Delaware River across all 513 measured pins.</sub></p>
 
 <br>
 
@@ -154,12 +154,12 @@ Finished studies open as a full-screen local web studio with zero server running
 
 Another view audits competitor business names. When a first-place holder's title looks packed with extra keywords, your agent refreshes that exact profile through DataForSEO, reads the branding on its website, inspects the profile's storefront photos and logo (plus optional official Google Street View Static API imagery when you provide your own Google Maps API key, or a 1-click official Google Maps Street View link), and, with [`legends-jev`](https://github.com/avalonreset/legends-jev) or multimodal vision, reads the physical lettering on the storefront sign.
 
-In the bundled South Philadelphia study, all **250 of 250** `#1` winners were audited (`Pending 0`): 14 corroborated naming discrepancies were documented (such as `Waterfront Gourmet Cafe & Deli - Catering & Events Services in South St, Philadelphia` and `Cleavers Philadelphia @ Rittenhouse Square`), while high-overlap rivals like `Philly's Hoagie House` and `On a Roll Italian Sandwich Co.` were optically cleared because their physical signage and logos match their Google titles.
+In the bundled South Philadelphia study, all **258 of 258** `#1` winners were audited (`Pending 0`): 15 corroborated naming discrepancies were documented (such as `Waterfront Gourmet Cafe & Deli - Catering & Events Services in South St, Philadelphia`, `Cleavers Philadelphia @ Rittenhouse Square`, and `Grays Ferry Deli ( Now Open Under New Management )`), while high-overlap rivals like `Philly's Hoagie House` and `On a Roll Italian Sandwich Co.` were optically cleared because their physical signage and logos match their Google titles.
 
 <p align="center">
-  <img src="assets/companion-keyword-stuffing.webp" width="100%" alt="Keyword stuffing 3-pane studio: 250 audited first-place profiles with storefront photo, logo, automated website comparison, overlap contours, and Street View link">
+  <img src="assets/companion-keyword-stuffing.webp" width="100%" alt="Keyword stuffing 3-pane studio: 258 audited first-place profiles with storefront photo, logo, automated website comparison, overlap contours, and Street View link">
 </p>
-<p align="center"><sub><strong>Keyword stuffing 3-pane studio:</strong> rival footprint overlap map on the left, storefront photo, official logo, website title diff, and 1-click Street View link in the center, and the filterable 250-winner audit queue on the right with every rating preserved for human review.</sub></p>
+<p align="center"><sub><strong>Keyword stuffing 3-pane studio:</strong> rival footprint overlap map on the left, storefront photo, official logo, website title diff, and 1-click Street View link in the center, and the filterable 258-winner audit queue on the right with every rating preserved for human review.</sub></p>
 
 Same title, different physical evidence, different rating. A human still validates each reading, and the tool never files an edit or a complaint with Google on your behalf.
 
@@ -167,18 +167,18 @@ Same title, different physical evidence, different rating. A human still validat
 
 ### Strategy Room: executive briefing docked beside the live map
 
-**Strategy Room** docks beside the interactive canvas so you can inspect the 458-point footprint KPIs, read the 4 grounded agent campaign plans, and isolate any **Where not to spend** avoid zone on the map in one click.
+**Strategy Room** docks beside the interactive canvas so you can inspect the 513-point footprint KPIs, read the 4 grounded agent campaign plans, and isolate any **Where not to spend** avoid zone on the map in one click.
 
 <p align="center">
-  <img src="assets/companion-strategy-room.webp" width="100%" alt="Strategy Room split view docked beside the 30-layer topography map showing 458 locations, 1,170 observed profiles, 4 grounded agent campaign plans, and Where not to spend avoid zones">
+  <img src="assets/companion-strategy-room.webp" width="100%" alt="Strategy Room split view docked beside the 30-layer topography map showing 513 locations, 1,179 observed profiles, 4 grounded agent campaign plans, and Where not to spend avoid zones">
 </p>
-<p align="center"><sub><strong>Split-pane Strategy Room:</strong> top-line territory metrics (458 pins, 1,170 observed profiles, 73% inner-2-mile share), 4 prioritized agent campaign plans, and clickable <code>Where not to spend</code> avoid cards docked directly beside the live 30-layer topography canvas.</sub></p>
+<p align="center"><sub><strong>Split-pane Strategy Room:</strong> top-line territory metrics (513 pins, 1,179 observed profiles), 4 prioritized agent campaign plans, and clickable <code>Where not to spend</code> avoid cards docked directly beside the live 30-layer topography canvas.</sub></p>
 
 <br>
 
 <p align="center"><img src="assets/cards/r1/slot-5-saas-vs-geogrid.svg" width="100%" alt="Comparison: Monthly local rank SaaS versus Your own territory engine with legends-geogrid"></p>
 
-Looking for an open source Local Falcon alternative? Here is the trade. There is no hosted subscription dashboard and nothing runs behind your back on a schedule; in exchange you pay raw provider data costs (all 1,374 searches in the bundled 6-mile South Philadelphia study cost $0.82 in data, and a 10-mile study at 0.5-mile spacing is 1,249 points and 4,996 searches, about $3.00), keep every raw response on your own disk, and can inspect the evidence behind every pin.
+Looking for an open source Local Falcon alternative? Here is the trade. There is no hosted subscription dashboard and nothing runs behind your back on a schedule; in exchange you pay raw provider data costs (all 1,539 searches in the bundled 6-mile South Philadelphia study cost $0.92 in data, and a 10-mile study at 0.5-mile spacing is 1,249 points and 4,996 searches, about $3.00), keep every raw response on your own disk, and can inspect the evidence behind every pin.
 
 Watch the full workflow walkthrough on YouTube below:
 
@@ -195,12 +195,12 @@ Everything in this table ships with the repository, collected from public Google
 | Bundled South Philadelphia study | What you get |
 | --- | --- |
 | Business | Cosmi's Deli, 1501 S 8th St, Philadelphia, PA 19147 (a public-data case study) |
-| Footprint | 6.0-mile radius, 0.5-mile uniform circular honeycomb (`hex_radius`), 458 dry-land pins clipped against 8 river polygons |
+| Footprint | 6.0-mile radius, 0.5-mile uniform radial hexagonal honeycomb (`hex_radius`), 513 circular pins (100% full circular coverage) |
 | Searches | `sandwich shop`, `hoagie`, `cheesesteak` |
-| Observations | 1,374 point-and-search results, each to depth 30 |
-| Field | 1,170 distinct business profiles observed |
-| Campaigns | 4 grounded agent campaign plans + 5 avoid zones (including detached New Jersey landmass and Point Breeze / PES Refinery industrial tract) |
-| Name check | All 250 `#1` winners audited (`Pending 0`): 14 corroborated discrepancies, automated website captures, provider GBP storefront/logo photos, and official keyless Street View links |
+| Observations | 1,539 point-and-search results, each to depth 30 |
+| Field | 1,179 distinct business profiles observed |
+| Campaigns | 4 grounded agent campaign plans + 5 avoid zones (including New Jersey corridor across the Delaware River and Point Breeze / PES Refinery industrial tract) |
+| Name check | All 258 `#1` winners audited (`Pending 0`): 15 corroborated discrepancies, automated website captures, provider GBP storefront/logo photos, and official keyless Street View links |
 | Report | 5-page 30-layer vector-hex PDF ([`examples/cosmis-deli-philly/report/report.pdf`](examples/cosmis-deli-philly/report/report.pdf)) |
 | Cost to open | No keys, no account, $0.00 |
 
@@ -218,14 +218,14 @@ Read the South Philadelphia report at [`examples/cosmis-deli-philly/report/repor
 | Keyword stuffing | Whether any `#1` winner's GBP title contradicts its storefront signage, captured website branding, logo, or official Street View link |
 | Strategy Room | Executive summary beside the map: grounded agent campaign plans, `Where not to spend` avoid zones, radial reach matrix, and head-to-head rival matchups |
 | Photo Lightbox | Full-size inspection of provider GBP storefront photos and logos |
-| Vector-hex PDF report | Offline 30-layer marching-squares topography and river-clipped Local Leaders hex grid generated via `tools/report_builder.py --hex-study` |
+| Vector-hex PDF report | Offline 30-layer marching-squares topography and full circular Local Leaders hex grid generated via `tools/report_builder.py --hex-study` |
 
 <br>
 
 <p align="center">
-  <img src="examples/cosmis-deli-philly/report/map-leaders.png" width="88%" alt="Offline vector-hex PDF report plate: Local Leaders and 365 head-to-head one-rank flip seams across South Philadelphia and New Jersey">
+  <img src="examples/cosmis-deli-philly/report/map-leaders.png" width="88%" alt="Offline vector-hex PDF report plate: Local Leaders and 412 head-to-head one-rank flip seams across all 513 South Philadelphia and New Jersey hex points">
 </p>
-<p align="center"><sub><strong>Offline vector-hex PDF plate (Page 5 of 5):</strong> river-clipped Local Leaders hex grid highlighting 365 head-to-head seams where the #2 challenger sits one rank away from flipping #1. Open the full PDF at <a href="examples/cosmis-deli-philly/report/report.pdf"><code>examples/cosmis-deli-philly/report/report.pdf</code></a>.</sub></p>
+<p align="center"><sub><strong>Offline vector-hex PDF plate (Page 5 of 5):</strong> full circular Local Leaders hex grid highlighting 412 head-to-head seams where the #2 challenger sits one rank away from flipping #1. Open the full PDF at <a href="examples/cosmis-deli-philly/report/report.pdf"><code>examples/cosmis-deli-philly/report/report.pdf</code></a>.</sub></p>
 
 ### Embeddable report viewer (`GeoGridViewer.mount`)
 
@@ -239,10 +239,10 @@ Fresh studies bill directly to your own DataForSEO account at wholesale provider
 
 | Study | Search tasks | Standard Queue data cost |
 | --- | --- | --- |
-| Bundled South Philadelphia study | 1,374, already collected | $0.00 to open |
-| 6-mile river-clipped hex study (0.5-mi) | 458 points x 3 searches = 1,374 | about $0.82 |
+| Bundled South Philadelphia study | 1,539, already collected | $0.00 to open |
+| 6-mile radial hex study (0.5-mi) | 513 points x 3 searches = 1,539 | about $0.92 |
 | 10-mile radius, 0.5-mile spacing | 1,249 points x 4 searches = 4,996 | about $3.00 |
-| Name check on 250 first-place profiles | 250 profile refreshes | about $0.38 |
+| Name check on 258 first-place profiles | 258 profile refreshes | about $0.39 |
 
 Rates in the code: $0.0006 per Standard Queue Maps search at depth 30, $0.0012 for Priority, $0.0020 for Live, and $0.0015 per profile refresh. Check the preflight estimate and the provider's current pricing before approving a run. Every DataForSEO command requires both `--execute` and `--confirm-cost-usd <ceiling>` and aborts before any network call if the estimate exceeds your ceiling.
 
@@ -492,7 +492,7 @@ Independence note: `legends-geogrid` is not affiliated with or endorsed by DataF
 
 ## Start here
 
-Paste the [agent handoff block](#top) at the top of this page into your coding agent, open the 458-point river-clipped South Philadelphia territory map in your browser, and see what a true circular Google Maps rank study looks like before spending a cent.
+Paste the [agent handoff block](#top) at the top of this page into your coding agent, open the 513-point South Philadelphia territory map in your browser, and see what a true circular Google Maps rank study looks like before spending a cent.
 
 <p align="center"><a href="https://github.com/stars/avalonreset/lists/cto-legends"><img src="assets/cards/r1/slot-collection-star-shrine.svg" width="100%" alt="GitHub Star List: The complete cto-legends collection on one page. Bookmark or star the router and every module from a single GitHub list."></a></p>
 

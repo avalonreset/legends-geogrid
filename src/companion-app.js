@@ -530,7 +530,7 @@ function animateContested() {
     const t = instant ? 1 : Math.min(1, Math.max(0, (now - started) / 280))
     territoryTau = from + (to - from) * (1 - (1 - t) ** 3)
     if (territoryPrep && focusesTerritory()) {
-      if (state.contours) pointsLayer.setLeaderRelief(computeLeaderRelief(model, state.query, { project: ll => map.project(ll, 0), extrapolateOffshore: Boolean(model.landMaskPolygons?.length), tau: territoryTau }), false)
+      if (state.contours) pointsLayer.setLeaderRelief(computeLeaderRelief(model, state.query, { project: ll => map.project(ll, 0), extrapolateOffshore: false, tau: territoryTau }), false)
       pointsLayer.setTerritories(territoriesAt(territoryTau))
     }
     tauFrame = t < 1 ? requestAnimationFrame(step) : 0
@@ -587,7 +587,7 @@ function renderStudy() {
   return `<div class="side-intro"><div class="eyebrow">EVIDENCE & DEFINITIONS</div><h2>What this map tells us</h2></div>
     <div class="study-notes">
       <h3>Rankings</h3><p>Ten bright shades run from pure cyan at rank 1 through green to pure yellow at rank 10. Opacity falls evenly from 100% at rank 1 to 75% at rank 10. Rank 11 switches to pure red at 25% opacity. Ranks 12-30 retain pure red and fade evenly to 2% opacity at rank 30. When pins are layered over topography or territories, balanced translucency and crisp outlines keep streets and contours readable. Hollow outlines indicate absence from the top 30; dashed outlines indicate incomplete evidence. Hover any point to inspect its exact rank.</p>
-      ${model.geometry === 'hex_radius' ? '<h3>Topography, triangles &amp; clipping</h3><p>Honeycomb studies render 30-layer hypsometric elevation contours in Rankings and fortress relief contours in Local leaders, clipped by default to the study circle and real coastline. Switch to triangles in Rankings to inspect geometric between-pin estimates over measured pins, or turn topography off for raw pins in Rankings and flat territory polygons in Local leaders. Contested opens head-to-head borders where first place is one rank from flipping.</p><h3>Full circle</h3><p>Every base location inside the study radius is measured for every query. Refined locations sit inside the same view as smaller measured hexagons. A muted dotted mark means the business lies outside that search\'s screen (can\'t see from here): it is never counted as a loss and leaves the stats. Nothing outside the radius is ever searched. When the business still holds the top 3 at half or more of the outermost ring inside the radius, the summary notes that its territory likely extends past the circle and offers growing the circle: a new, larger full-circle study, run as an explicit paid step.</p>' : `<h3>Gradient diamonds</h3><p>Diamonds blend neighboring stop-sign colors, including intersections with two or three measured corners along a radial edge. Missing corners and incomplete results contribute transparency. Diamonds are clipped to the study circle. They are visual blends, not additional searches or predicted ranks.</p>`}
+      ${model.geometry === 'hex_radius' ? '<h3>Topography, triangles &amp; clipping</h3><p>Honeycomb studies render 30-layer hypsometric elevation contours in Rankings and fortress relief contours in Local leaders, clipped by default to the full study circle. Switch to triangles in Rankings to inspect geometric between-pin estimates over measured pins, or turn topography off for raw pins in Rankings and flat territory polygons in Local leaders. Contested opens head-to-head borders where first place is one rank from flipping.</p><h3>Full circle</h3><p>Every base location inside the study radius is measured for every query. Refined locations sit inside the same view as smaller measured hexagons. A muted dotted mark means the business lies outside that search\'s screen (can\'t see from here): it is never counted as a loss and leaves the stats. Nothing outside the radius is ever searched. When the business still holds the top 3 at half or more of the outermost ring inside the radius, the summary notes that its territory likely extends past the circle and offers growing the circle: a new, larger full-circle study, run as an explicit paid step.</p>' : `<h3>Gradient diamonds</h3><p>Diamonds blend neighboring stop-sign colors, including intersections with two or three measured corners along a radial edge. Missing corners and incomplete results contribute transparency. Diamonds are clipped to the study circle. They are visual blends, not additional searches or predicted ranks.</p>`}
       <h3>Distance rings</h3><p>Rings measure straight-line distance from the primary business, which anchors the study footprint. Selecting a rival changes rankings without moving the study center. Distances and guides are shown in miles; measured locations stay fixed. Rings are reference distances, not ranking or service-area boundaries.</p>
       <h3>Local leaders</h3><p>All first-place winners are shown across the study footprint, ignoring shortlist and base distance. Target owns crimson; the top 15 rival brands get unique high-contrast hues and multi-location branches share a hue family; matching IDs distinguish profiles. Click any territory or base diamond to focus its 3-pack plateau and top-10 reach and bring that profile into view in the right rail. Bases outside the study circle draw a dashed connector to their largest connected winning cluster. Missing base coordinates are never inferred from rankings. This view measures first place, not market share.</p>
       <h3>Business locations</h3><p>The white outline marks the selected business base. Local leaders uses diamonds for supplied business locations. Estimated or missing locations are omitted. A location is not proof of ranking dominance.</p>
@@ -1055,7 +1055,7 @@ function drawMap() {
     }) : null
   const cellMap = new Map(cells.map(c => [c.id, c]))
   const diamonds = state.blends && !hexStep && ['visibility', 'factions', 'campaigns', 'keyword-stuffing'].includes(state.view) ? drawBlends(cells, cellMap) : []
-  const extrapolateOffshore = Boolean(model.landMaskPolygons?.length)
+  const extrapolateOffshore = false
   const proj = ll => map.project(ll, 0)
 
   territoryPrep = hexTerritory ? prepareHexTerritory(model.points.filter(p => cellMap.has(p.id)), cellMap, proj, {
@@ -1111,7 +1111,7 @@ function drawMap() {
       const idSet = new Set(fa.originIds)
       return { avoidId: fa.id, holderId: fa.holderId, name: fa.holderName, parts: computePinRegion(model, state.query, pt => idSet.has(pt.id), { project: proj, extrapolateOffshore }) }
     }).filter(r => r.parts.length > 0)
-    const detachedRegions = (eng.landmass?.detached || []).map(comp => {
+    const engineDetached = (eng.landmass?.detached || []).map(comp => {
       const idSet = new Set(comp.originIds)
       const compPts = model.points.filter(pt => idSet.has(pt.id))
       const meanLat = compPts.reduce((s, pt) => s + pt.lat, 0) / Math.max(1, compPts.length)
@@ -1124,6 +1124,26 @@ function drawMap() {
         parts: computePinRegion(model, state.query, pt => idSet.has(pt.id), { project: proj, extrapolateOffshore }),
       }
     }).filter(r => r.parts.length > 0)
+    const activeQName = qEng.queryName || ''
+    const agentVisualAvoids = (Array.isArray(campaign.research?.avoidZones) ? campaign.research.avoidZones : [])
+      .filter(z => (z.kind === 'detached_landmass' || z.kind === 'non_serviceable_land_use')
+        && (!Array.isArray(z.appliesToQueries) || !activeQName || z.appliesToQueries.includes(activeQName))
+        && Array.isArray(z.originIds) && z.originIds.length > 0)
+      .filter(z => !engineDetached.some(d => d.avoidId === z.engineAvoidId))
+      .map(z => {
+        const idSet = new Set(z.originIds)
+        const compPts = model.points.filter(pt => idSet.has(pt.id))
+        const meanLat = compPts.reduce((s, pt) => s + pt.lat, 0) / Math.max(1, compPts.length)
+        const meanLng = compPts.reduce((s, pt) => s + pt.lng, 0) / Math.max(1, compPts.length)
+        return {
+          avoidId: `agent:${z.id}`,
+          id: z.id,
+          label: compPts.length >= 5 ? (z.kind === 'detached_landmass' ? 'detached zone' : 'non-serviceable') : '',
+          anchor: compPts.length ? proj([meanLat, meanLng]) : null,
+          parts: computePinRegion(model, state.query, pt => idSet.has(pt.id), { project: proj, extrapolateOffshore }),
+        }
+      }).filter(r => r.parts.length > 0)
+    const detachedRegions = [...engineDetached, ...agentVisualAvoids]
 
     const sgPlay = qEng.plays.find(p => p.mechanism === 'service_gap')
     let serviceGapRegion = null
@@ -1170,7 +1190,7 @@ function drawMap() {
     }
   }
 
-  pointsLayer.setLandMask(model.landMaskPolygons || null, false)
+  pointsLayer.setLandMask(null, false)
   pointsLayer.setLeaderRelief(leaderRelief, false)
   pointsLayer.setFocus(focusOverlay ? { leaderId: state.focus, color: colorFor(state.focus), plateau: focusOverlay.plateau, reach: focusOverlay.reach,
     elevation: focusElevation, rank2: new Set(focusOverlay.stats.rank2Points), rank3: new Set(focusOverlay.stats.rank3Points) } : null, false)

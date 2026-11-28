@@ -847,15 +847,15 @@ describe('study-model: Real Sample Integration', () => {
     assert.equal(model.targetId, 'TARGET')
     assert.equal(model.geometry, 'hex_radius')
     assert.equal(model.depth, 30)
-    assert.equal(model.points.length, 458, '6-mile river-clipped South Philly honeycomb should have 458 dry-land points')
-    assert.equal(model.landMaskPolygons.length, 8, 'South Philly river land mask should have 8 polygons')
+    assert.equal(model.points.length, 513, '6-mile full South Philly honeycomb should have all 513 radial hex points')
+    assert.equal(model.landMaskPolygons, undefined, 'Full unclipped radial study must not carry water land-mask cutouts')
     assert.equal(model.queries.length, 3)
     assert.deepEqual(model.queries.map(q => q.id), ['q1', 'q2', 'q3'])
     assert.deepEqual(model.queries.map(q => q.name), ['sandwich shop', 'hoagie', 'cheesesteak'])
 
     const m = businessMetrics(model, 'q2', 'TARGET')
     assert.equal(m.top3, 38)
-    assert.equal(m.found, 341)
+    assert.equal(m.found, 382)
 
     const { validateCampaignResearch } = await import('../src/campaign-panel.js')
     const { validateNameReview } = await import('../src/name-review.js')
@@ -863,8 +863,8 @@ describe('study-model: Real Sample Integration', () => {
     assert.equal(research.campaignPlans.length, 4)
     assert.equal(research.avoidZones.length, 5)
     const review = validateNameReview(JSON.parse(fs.readFileSync(reviewPath, 'utf-8')), model)
-    assert.equal(review.cases.length, 250)
-    assert.equal(review.cases.filter(c => c.source_review).length, 250)
+    assert.equal(review.cases.length, 258)
+    assert.equal(review.cases.filter(c => c.source_review).length, 258)
   })
 
   it('normalizes a multi-query radial battlefield model with shortlist and discovered profiles', async () => {

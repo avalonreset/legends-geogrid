@@ -31,7 +31,7 @@ from types import SimpleNamespace
 from pathlib import Path
 from urllib.parse import quote
 from local_heatmap_poc import extract_items, match_score, organic_maps_items, organic_rank, RANK_BASIS
-from report_hex_topo import build_hex_pdf, build_hex_topo_mesh, march_hex_contours, coastline_clip_path
+from report_hex_topo import build_hex_pdf, build_hex_topo_mesh, march_hex_contours
 
 GREEN, YELLOW, RED, WHITE, GOLD = (30, 142, 62), (249, 171, 0), (217, 48, 37), (255, 255, 255), (255, 210, 0)
 PIN_RADIUS, RING_WIDTH = 18, 2

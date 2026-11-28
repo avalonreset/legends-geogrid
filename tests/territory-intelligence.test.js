@@ -253,7 +253,7 @@ describe('Territory intelligence on hex_radius lattices (including coastal water
     for (const q of model.queries) {
       const intel = territoryIntelligence(model, q.id)
       assert.equal(intel.available, true, `territoryIntelligence must be available for ${q.name}`)
-      assert.equal(intel.expectedOrigins, 458)
+      assert.equal(intel.expectedOrigins, 513)
       assert.equal(intel.missingOrigins, 0)
       if (q.id !== 'q2') assert.equal(intel.counts.unknown, 0)
       assert.ok(intel.featuredAreas.length >= 1, `expected featured areas for ${q.name}`)

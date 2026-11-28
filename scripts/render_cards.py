@@ -129,7 +129,7 @@ def render_slot_2() -> None:
             "01",
             "Radial hexagonal lattice",
             [
-                "River-clipped honeycomb to depth 30:",
+                "Full circular honeycomb to depth 30:",
                 "39.5% fewer pins for equal blind-spot",
                 "accuracy vs +41.4% square corners.",
             ],
@@ -140,7 +140,7 @@ def render_slot_2() -> None:
             [
                 "Explore Local Leaders, Campaigns,",
                 "Strategy Room, and vector-hex PDF",
-                "reports at wholesale API rates ($0.82).",
+                "reports at wholesale API rates ($0.92).",
             ],
         ),
         (
@@ -210,7 +210,7 @@ def render_slot_3() -> None:
         (
             "01",
             '"Open the example Philly map"',
-            'study.py --open <tspan fill="#ff0000">→</tspan> 458 Philly hex points · 3 queries <tspan fill="#ff0000">→</tspan> zero keys or spend',
+            'study.py --open <tspan fill="#ff0000">→</tspan> 513 Philly hex points · 3 queries <tspan fill="#ff0000">→</tspan> zero keys or spend',
         ),
         (
             "02",
@@ -331,7 +331,7 @@ def render_slot_4() -> None:
     left_bullets = [
         ("21.5% dead corner waste", "Corners sit 41.4% farther out", "than edges; 1 in 5 pins is junk."),
         ("+41.4% diagonal gaps", "Only 4 close neighbors; diagonal", "blind spots stretch 1.41x wider."),
-        ("Scans open water", "Unclipped boxes burn credits", "on rivers, bays, and lakes."),
+        ("Distorts rank averages", "Outer corner noise drags down", "Share of Local Voice &amp; avg rank."),
         ("Depth 20 + SaaS tax", "Hides ranks 21-30 behind", "$50-$250/mo credit markups."),
     ]
     for i, (head_txt, ln1, ln2) in enumerate(left_bullets):
@@ -353,18 +353,10 @@ def render_slot_4() -> None:
     rcx, rcy, rr = 532.0, 178.0, 56.0
     hex_step = 19.5
     hex_r = hex_step / math.sqrt(3.0)  # exact Voronoi cell circumradius!
-    # Clean river band notched out inside circle on east-southeast side
-    river_path = (
-        f"M {rcx + 28:.1f},{rcy - 60:.1f} "
-        f"C {rcx + 22:.1f},{rcy - 18:.1f} {rcx + 36:.1f},{rcy + 12:.1f} {rcx + 14:.1f},{rcy + 60:.1f} "
-        f"L {rcx + 26:.1f},{rcy + 60:.1f} "
-        f"C {rcx + 48:.1f},{rcy + 12:.1f} {rcx + 34:.1f},{rcy - 18:.1f} {rcx + 40:.1f},{rcy - 60:.1f} Z"
-    )
     body += '  <g clip-path="url(#hex-circle-clip)">\n'
     body += f'    <circle cx="{rcx:.1f}" cy="{rcy:.1f}" r="{rr:.1f}" fill="#090a0e"/>\n'
-    body += f'    <path d="{river_path}" fill="#000000" stroke="#52525b" stroke-opacity="0.7" stroke-dasharray="2 2" stroke-width="0.9"/>\n'
 
-    # Generate true axial hex lattice inside circle, excluding the river ribbon!
+    # Generate 100% complete axial hex lattice inside circle (zero water omissions!)
     sqrt3 = math.sqrt(3.0)
     hex_centers = []
     for qr in range(-4, 5):
@@ -373,9 +365,6 @@ def render_slot_4() -> None:
             ey = hex_step * (sqrt3 / 2.0 * qr)
             dist = math.hypot(ex, ey)
             if dist <= rr - 2.0:
-                river_x = 29.0 + 5.0 * math.sin((ey / rr) * 2.2) - (8.0 if ey > 24 else 0.0)
-                if abs(ex - river_x) < 7.8:
-                    continue
                 hex_centers.append((qq, qr, rcx + ex, rcy + ey, dist))
 
     # Draw interlocking hexagonal Voronoi cells
@@ -396,7 +385,7 @@ def render_slot_4() -> None:
         if max(abs(qq), abs(qr), abs(qq + qr)) == 1:
             body += f'    <line x1="{rcx:.1f}" y1="{rcy:.1f}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="#ffffff" stroke-opacity="0.58" stroke-width="1"/>\n'
 
-    # Plot dry-land hex pin nodes
+    # Plot all radial hex pin nodes
     for qq, qr, hx, hy, dist in hex_centers:
         if qq == 0 and qr == 0:
             body += f'    <circle cx="{hx:.1f}" cy="{hy:.1f}" r="4.0" fill="#ff0000" stroke="#ffffff" stroke-width="1.2"/>\n'
@@ -408,15 +397,15 @@ def render_slot_4() -> None:
     # Crisp circular radius boundary
     body += f'  <circle cx="{rcx:.1f}" cy="{rcy:.1f}" r="{rr:.1f}" fill="none" stroke="#ff0000" stroke-opacity="0.88" stroke-width="1.4"/>\n'
     body += t.run(rcx, rcy + rr + 18, sm, "6 equal 60-deg neighbors", "#ffffff", "600", "middle")
-    body += t.run(rcx, rcy + rr + 33, sm, "exact circle + river clip", "#a1a1aa", "400", "middle")
+    body += t.run(rcx, rcy + rr + 33, sm, "100% full circular coverage", "#a1a1aa", "400", "middle")
 
     # Right text column inside Right Chamber
     rtx = rx0 + 174
     right_bullets = [
         ("0% corner distortion", "Exact haversine circle clip keeps", "100% of pins in your true radius."),
         ("6 equidistant neighbors", "Isotropic honeycomb cuts max", "blind spot 18.4% at same spacing."),
-        ("39.5% fewer pins needed", "Optimal 2D hex covering + river", "clip eliminates wasted water scans."),
-        ("Depth 30 + nested ladder", "Refine 4->2->1->0.5 mi reusing", "every pin; $0.82 wholesale cost."),
+        ("39.5% fewer pins needed", "Kershner optimal 2D hex packing", "cuts 21.5% corners + 23% density."),
+        ("Depth 30 + nested ladder", "Refine 4->2->1->0.5 mi reusing", "every pin; $0.92 wholesale cost."),
     ]
     for i, (head_txt, ln1, ln2) in enumerate(right_bullets):
         by = box_y + 56 + i * 54
@@ -443,9 +432,9 @@ def render_slot_4() -> None:
     body += f'  <line x1="{x0 + 14}" y1="{bar_y + 26}" x2="{x1 - 14}" y2="{bar_y + 26}" {HAIR}/>\n'
 
     stats = [
-        ("961 -> 458 pins", "52.3% fewer pins vs equal-accuracy square"),
-        ("55 water pins cut", "10.7% open-river waste clipped via OSM"),
-        ("$0.82 wholesale", "1,374 depth-30 searches; $0/mo SaaS fee"),
+        ("39.5% fewer pins", "Equal blind-spot accuracy vs square grid"),
+        ("513 / 513 full circle", "100% circular coverage vs 961 in 31x31 box"),
+        ("$0.92 wholesale", "1,539 depth-30 searches; $0/mo SaaS fee"),
     ]
     col_w = (x1 - x0 - 28) / 3.0
     for idx, (val, desc) in enumerate(stats):
@@ -464,10 +453,10 @@ def render_slot_5() -> None:
     t = Typesetter()
     ti, lb = u("title", K_WIDE), u("label", K_WIDE)
     rows = [
-        ("Grid geometry &amp; depth", "Square (+41.4% corners, 21.5% waste), rank 20", "Radial hex lattice + river clip, depth 30 (39.5% fewer pins)"),
+        ("Grid geometry &amp; depth", "Square (+41.4% corners, 21.5% waste), rank 20", "Full radial hex lattice, depth 30 (39.5% fewer pins)"),
         ("Search window accuracy", "Restricted viewport clips real competitors", "Open search by default + straight-edge diagnostic"),
         ("Competitor name checks", "Manual eyeballing or blind keyword flags", "Website brand + storefront photos + Street View + OCR"),
-        ("Data cost &amp; ownership", "Recurring $50-$250/mo SaaS &amp; locked exports", "Wholesale DataForSEO (~$0.82 to $3.00) on local disk"),
+        ("Data cost &amp; ownership", "Recurring $50-$250/mo SaaS &amp; locked exports", "Wholesale DataForSEO (~$0.92 to $3.00) on local disk"),
     ]
     h = 198
     col0_x, col1_x, col2_x = 20, 206, 500

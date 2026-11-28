@@ -934,7 +934,7 @@ def load_companion_intel_for_config(cfg: dict[str, Any], config_dir: Path) -> di
         not cfg.get('synthetic', True)
         and "Cosmi's Deli" in str(cfg.get('business', {}).get('name') or '')
         and len(cfg.get('lanes') or []) == 3
-        and len(cfg['lanes'][0].get('records') or []) == 458
+        and len(cfg['lanes'][0].get('records') or []) == 513
     ):
         starter_study = repo_root / 'src' / 'data' / 'cosmis-deli-philly-study.json'
         if starter_study.exists():

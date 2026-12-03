@@ -382,7 +382,7 @@ def safe_public_fetch(url, *, max_bytes=3_000_000, timeout=25, user_agent="Mozil
     return raw, final_url, headers
 
 
-FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v2/scrape"
 OFFICIAL_STREETVIEW_META_URL = "https://maps.googleapis.com/maps/api/streetview/metadata"
 OFFICIAL_STREETVIEW_IMG_URL = "https://maps.googleapis.com/maps/api/streetview"
 
@@ -401,7 +401,7 @@ def google_streetview_api_key():
 
 
 def firecrawl_scrape_html(url, api_key, timeout=35):
-    """Fetch rendered HTML and metadata via official Firecrawl v1 API behind managed proxies."""
+    """Fetch rendered HTML and metadata via official Firecrawl v2 API behind managed proxies."""
     public_url(url)
     payload = json.dumps({
         "url": url,

@@ -394,7 +394,10 @@ function competitorPressure(points) {
 
 function csvEscape(value) {
   const text = String(value ?? '')
-  return `"${text.replaceAll('"', '""')}"`
+  // Neutralise spreadsheet formulas: a leading =, +, - or @ would execute
+  // when the exported CSV is opened, even inside quotes.
+  const safe = /^\s*[=+\-@]/.test(text) ? `'${text}` : text
+  return `"${safe.replaceAll('"', '""')}"`
 }
 
 function escapeHtml(value) {

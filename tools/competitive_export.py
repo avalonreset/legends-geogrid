@@ -242,11 +242,16 @@ def main():
     if args.radius_miles is not None and args.output is None:
         parser.error("--radius-miles requires a separate --output to preserve the source archive")
     from local_heatmap_poc import _safe_local_path
-    model = export_study(args.run_dir, args.radius_miles, compact=args.compact)
-    output = _safe_local_path(args.output or args.run_dir / "companion-study.json")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    serialized = json.dumps(model, ensure_ascii=False, separators=(",", ":")) if args.compact else json.dumps(model, ensure_ascii=False, indent=2)
-    output.write_text(serialized + "\n", encoding="utf-8")
+    try:
+        model = export_study(args.run_dir, args.radius_miles, compact=args.compact)
+        output = _safe_local_path(args.output or args.run_dir / "companion-study.json")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        serialized = json.dumps(model, ensure_ascii=False, separators=(",", ":"), allow_nan=False) if args.compact else json.dumps(model, ensure_ascii=False, indent=2, allow_nan=False)
+        output.write_text(serialized + "\n", encoding="utf-8")
+    except FileNotFoundError as exc:
+        parser.exit(2, f"error: required run file not found under {args.run_dir}: {exc.filename or exc}\n")
+    except (ValueError, OSError, KeyError) as exc:
+        parser.exit(2, f"error: {exc}\n")
     print(json.dumps({"output": str(output), "points": len(model["points"]), "queries": len(model["lanes"]), "evidence": model["evidence"]}, indent=2))
 
 

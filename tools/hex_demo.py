@@ -13,6 +13,7 @@ smaller cells. Leader labels are synthetic demo data, not measurements.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -179,8 +180,14 @@ def render_png(plan: dict, path: Path) -> None:
 
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("out/hex-demo")
-    result = build_demo(out)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output_dir", nargs="?", type=Path, default=Path("out/hex-demo"),
+                        help="Directory for hex-demo-plan.json, hex-viewer.html and hex-viewer.png")
+    args = parser.parse_args()
+    try:
+        result = build_demo(args.output_dir)
+    except (ValueError, OSError) as exc:
+        parser.exit(2, f"error: {exc}\n")
     print(json.dumps({k: result[k] for k in ("coarse_points", "new_points_at_fine_rung",
                                              "collected_points", "full_fine_rung_points",
                                              "ladder_rungs_miles")}, indent=2))

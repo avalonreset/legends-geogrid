@@ -183,7 +183,7 @@ def generate_hex_lattice(
             dx_km=round(dx_km, 6),
             dy_km=round(dy_km, 6),
             lat=round(center_lat + dy_km * lat_deg_per_km, 6),
-            lng=round(center_lng + dx_km * lng_deg_per_km, 6),
+            lng=round((center_lng + dx_km * lng_deg_per_km + 180.0) % 360.0 - 180.0, 6),
         )
         for idx, (ring, _ang, q, r, dx_km, dy_km) in enumerate(raw_nodes)
     ]

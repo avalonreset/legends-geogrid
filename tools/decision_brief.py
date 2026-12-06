@@ -47,7 +47,7 @@ def build(model, supplied=None):
         findings.append({'query_id': lane['query_id'], 'text': sentence,
                          'evidence': f'/lanes/{i}/metrics', 'kind': 'computed_observation'})
     brief = {'schema': 'geogrid-decision-brief/v1', 'findings': findings,
-             'reading_guide': 'Each dot represents a place someone could search from. Its number is the listing position returned for that search, not a customer count. Different searches can reveal different discovery gaps.',
+             'reading_guide': 'Each dot represents a place someone could search from. Its color shows the listing position returned for that search (see the map legend; sparse maps also print the number), not a customer count. Exact positions for every dot are listed in the observation ledger. Different searches can reveal different discovery gaps.',
              'boundary': 'These observations do not establish why rankings differ, how many people searched, or whether a change will generate sales.',
              'actions': [], 'authorship': 'Computed observations; recommendations, when supplied, are analyst judgments. Valid references do not prove an interpretation.'}
     if supplied is None:

@@ -65,9 +65,16 @@ def ladder_spacings(base_spacing: float) -> list[float]:
     return spacings
 
 
+def _wrap_lng(lng: float) -> float:
+    """Canonical longitude in [-180, 180); tangent-plane offsets can cross the antimeridian."""
+    return round((float(lng) + 180.0) % 360.0 - 180.0, 7)
+
+
 def rank_class(rank) -> str:
     """Coarse rank classes used to spot cells where the picture changes."""
-    if rank is None:
+    # Rank 0 is a common provider sentinel for "not ranked"; non-positive
+    # ranks are never winners.
+    if rank is None or rank < 1:
         return "not_found"
     if rank <= 3:
         return "top3"
@@ -106,8 +113,11 @@ def rung_membership(unit_q: int, unit_r: int, base_spacing: float) -> list[float
 
 
 def _validate_center(lat: float, lng: float) -> None:
-    if not (math.isfinite(lat) and math.isfinite(lng)) or not -85 < lat < 85 or not -180 <= lng <= 180:
-        raise ValueError("Finite coordinates below polar latitudes required")
+    if not (math.isfinite(lat) and math.isfinite(lng)):
+        raise ValueError(f"lat and lng must be finite numbers; got lat={lat!r}, lng={lng!r}")
+    if not -85 < lat < 85 or not -180 <= lng <= 180:
+        raise ValueError(
+            f"lat must be > -85 and < 85 and lng within [-180, 180]; got lat={lat!r}, lng={lng!r}")
 
 
 def _rung_index(base_spacing: float, spacing_miles: float) -> int:
@@ -150,7 +160,7 @@ def hex_origins(lat: float, lng: float, radius_miles: float, spacing_miles: floa
             if math.hypot(east_mi, north_mi) > radius_miles + spacing_miles:
                 continue
             p_lat = round(lat + north_mi * MILE_KM / KM_PER_DEGREE, 7)
-            p_lng = round(lng + east_mi * MILE_KM / (KM_PER_DEGREE * cos_lat), 7)
+            p_lng = _wrap_lng(lng + east_mi * MILE_KM / (KM_PER_DEGREE * cos_lat))
             distance = haversine_km(lat, lng, p_lat, p_lng)
             if distance > radius_miles * MILE_KM:
                 continue
@@ -382,7 +392,7 @@ def _square_origins_count(lat, lng, radius_miles, spacing_miles) -> int:
     for y in range(-n, n + 1):
         for x in range(-n, n + 1):
             p_lat = round(lat + y * step, 7)
-            p_lng = round(lng + x * step / math.cos(math.radians(lat)), 7)
+            p_lng = _wrap_lng(lng + x * step / math.cos(math.radians(lat)))
             if haversine_km(lat, lng, p_lat, p_lng) <= radius_miles * MILE_KM:
                 count += 1
     return count
@@ -460,15 +470,18 @@ if __name__ == "__main__":
     parser.add_argument("--ladder", action="store_true", help="Print reachable rungs from the base spacing")
     parser.add_argument("--compare", action="store_true", help="Print hex vs square, radius_grid and hexagon counts")
     args = parser.parse_args()
-    if args.table:
-        print(json.dumps(cost_table(args.lat, args.lng, args.queries), indent=2))
-    elif args.ladder:
-        base = args.base_spacing if args.base_spacing is not None else args.spacing_miles
-        print(json.dumps({"base_spacing_miles": base, "rungs_miles": ladder_spacings(base),
-                          "counts": {str(s): len(hex_origins(args.lat, args.lng, args.radius_miles, s, base_spacing=base))
-                                     for s in ladder_spacings(base)}}, indent=2))
-    elif args.compare:
-        print(json.dumps(footprint_comparison(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries), indent=2))
-    else:
-        print(json.dumps(estimate(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries), indent=2))
+    try:
+        if args.table:
+            print(json.dumps(cost_table(args.lat, args.lng, args.queries), indent=2, allow_nan=False))
+        elif args.ladder:
+            base = args.base_spacing if args.base_spacing is not None else args.spacing_miles
+            print(json.dumps({"base_spacing_miles": base, "rungs_miles": ladder_spacings(base),
+                              "counts": {str(s): len(hex_origins(args.lat, args.lng, args.radius_miles, s, base_spacing=base))
+                                         for s in ladder_spacings(base)}}, indent=2, allow_nan=False))
+        elif args.compare:
+            print(json.dumps(footprint_comparison(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries), indent=2, allow_nan=False))
+        else:
+            print(json.dumps(estimate(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries), indent=2, allow_nan=False))
+    except (ValueError, OSError) as exc:
+        parser.exit(2, f"error: {exc}\n")
 

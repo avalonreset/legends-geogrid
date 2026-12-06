@@ -29,7 +29,9 @@ def apply_theme(name):
 
 apply_theme(DEFAULT_THEME)
 MAP_W, MAP_H, SCALE = 516, 410, 3
-LEGEND = 'Ranks 1–3: green | Ranks 4–10: yellow | Ranks 11+: red | Hollow: not returned | E: error | Ø: empty | U: unmeasured'
+LEGEND = ('Sparse maps: ranks 1-3 green, 4-10 yellow, 11+ red. Dense maps: exact 30-step scale, cyan at '
+          'rank 1 through green to yellow at rank 10, then red fading to 2% at rank 30. '
+          'Hollow: not returned | E: error | Ø: empty | U: unmeasured')
 RANK_COLORS = ('#00FF00', '#FFFF00', '#FF0000')
 LIMITS = ('Measured means found or not returned. Empty, error, and unmeasured origins are excluded. '
           'Top-3 and top-10 shares are observed appearances divided by valid measured origins; '
@@ -77,7 +79,7 @@ def display_text(value):
 def marker_style(state, rank):
     if state == 'not_returned':
         return None, MUTED
-    if state != 'found':
+    if state != 'found' or rank is None or rank < 1:
         return '#263745', '#FFFFFF' if THEME == 'light' else MUTED
     return RANK_COLORS[0 if rank <= 3 else 1 if rank <= 10 else 2], '#000000' if rank <= 10 else '#FFFFFF'
 
@@ -122,9 +124,11 @@ def _is_dense_lattice(n_points, grid_step_px):
 
 def _web_cell_rgba(state, rank):
     """Exact Web Companion cell fill color + opacity (src/study-model.js)."""
-    if state != 'found' or rank is None:
+    # Mirror rankFillOpacity in src/study-model.js: only ranks 1-30 have a
+    # fill. Clamping would paint rank 0 as rank 1 and rank 31+ as rank 30.
+    if state != 'found' or rank is None or not 1 <= int(rank) <= 30:
         return (0, 0, 0, 0)
-    idx = max(0, min(29, int(rank) - 1))
+    idx = int(rank) - 1
     r, g, b = WEB_RANK_RGB[idx]
     alpha = round(255.0 * WEB_RANK_OPACITY[idx])
     return (r, g, b, alpha)
@@ -789,7 +793,7 @@ def map_image(lane, business, path, fonts, full=False):
                 pin_collisions=collisions, projection='EPSG:3857; equal axis scale; no coordinate snapping',
                 basemap='supplied georeferenced image' if base else 'schematic',
                 attribution=base['attribution'] if base else 'Schematic coordinate map — no street basemap',
-                width_pt=MAP_W, height_pt=height_pt, pin_font_pt=8)
+                width_pt=MAP_W, height_pt=height_pt, pin_font_pt=8, dense_lattice=bool(dense_lattice))
 
 
 def _compute_leader_territories(pts, pts_px, grid_step_px):
@@ -1213,9 +1217,20 @@ def brief_caption(asset):
     return result
 
 
-def legend_items():
-    return [('#1 Winner','#00FFFF',False),('Ranks 1–3',RANK_COLORS[0],False),('Ranks 4–10',RANK_COLORS[1],False),
-            ('Ranks 11+',RANK_COLORS[2],False),('Not returned',MUTED,True)]
+DENSE_LEGEND_NOTE = ('Dense map colors step through every rank: cyan at rank 1, through green to yellow at '
+                     'rank 10, then red fading to 2% opacity at rank 30. Swatches show exact stops at ranks '
+                     '1, 5, 10 and 11. Hollow gray: outside top 30. Amber outline: incomplete evidence.')
+
+
+def legend_items(dense=False):
+    if dense:
+        # Dense lattices draw the exact 30-step Web Companion palette, not
+        # the sparse three-bucket colors. Each swatch is that rank's color.
+        return [('Rank 1', '#00FFFF', False), ('Rank 5', '#00FF1C', False),
+                ('Rank 10', '#FFFF00', False), ('Rank 11', '#FF0000', False),
+                ('Not returned', MUTED, True), ('Incomplete', '#E1B869', True)]
+    return [('Ranks 1–3', RANK_COLORS[0], False), ('Ranks 4–10', RANK_COLORS[1], False),
+            ('Ranks 11+', RANK_COLORS[2], False), ('Not returned', MUTED, True)]
 
 
 def contains_box(outer, inner, tolerance=.01):
@@ -1371,8 +1386,9 @@ def render_pdf(model, assets, output):
             super().__init__()
             self.lane, self.asset = lane, asset
             self.width = COLUMN
+            self.dense = bool(asset.get('dense_lattice'))
             self.excluded = any(lane['metrics']['states'].get(k,0) for k in ('error','empty','unmeasured'))
-            self.height = 28 if self.excluded else 16
+            self.height = 16 + (12 if self.dense else 0) + (12 if self.excluded else 0)
 
         def drawOn(self, canv, x, y, _sW=0):
             log.append(dict(page=canv.getPageNumber(),kind='legend',x=x,y=y,width=self.width,height=self.height,font_size_pt=8.5))
@@ -1382,7 +1398,7 @@ def render_pdf(model, assets, output):
             c = self.canv
             c.setFont('ReportBody',8.5)
             x,y = 4,self.height-7
-            for label,color,hollow in legend_items():
+            for label,color,hollow in legend_items(dense=self.dense):
                 c.setFillColor(HexColor(color))
                 c.setStrokeColor(HexColor(color))
                 c.setLineWidth(1)
@@ -1391,6 +1407,8 @@ def render_pdf(model, assets, output):
                 c.drawString(x+8,y-3,label)
                 x += pdfmetrics.stringWidth(label,'ReportBody',8.5)+26
             c.drawRightString(COLUMN,y-3,'Rings: '+self.asset.get('distance_unit','km'))
+            if self.dense:
+                c.drawString(0,4+(12 if self.excluded else 0),'Dense scale: cyan rank 1 to yellow rank 10, then red fading to 2% at rank 30.')
             if self.excluded:
                 c.drawString(0,4,'E: error   Ø: empty   U: unmeasured (excluded from measured denominator)')
 
@@ -1865,12 +1883,15 @@ def render_html(model, assets, output):
         valid_hex = bool(color and THEME != 'light' and re.fullmatch(r'#[0-9A-Fa-f]{6}', str(color)))
         style = f' style="border-color:{escape(str(color), quote=True)}"' if valid_hex else ''
         return f'<span class="leader-pill"{style}>{escape(str(badge))}</span>'
-    def legend(lane):
+    def legend(lane, asset=None):
+        dense = bool((asset or {}).get('dense_lattice'))
         items = ['<span style="display:inline-block;margin-right:20px"><span aria-hidden="true" '
                  'style="display:inline-block;width:8px;height:8px;box-sizing:border-box;border-radius:50%;margin-right:6px;'+
                  ('border:1px solid '+color if hollow else 'background:'+color)+'"></span>'
-                 +label+'</span>' for label,color,hollow in legend_items()]
+                 +label+'</span>' for label,color,hollow in legend_items(dense=dense)]
         items += ['<span>Rings: '+lane['map'].get('distance_unit','km')+'</span>']
+        if dense:
+            items += ['<br>'+escape(DENSE_LEGEND_NOTE)]
         if any(lane['metrics']['states'].get(k,0) for k in ('error','empty','unmeasured')):
             items += ['<br>E: error · Ø: empty · U: unmeasured (excluded from measured denominator)']
         return '<p class="report-legend" style="color:'+(INK)+'">'+''.join(items)+'</p>'
@@ -1944,7 +1965,7 @@ def render_html(model, assets, output):
             if kind == 'full':
                 parts += [h('Full extent appendix',3)]
             parts += ['<figure class="report-map">', f'<img src="{asset["file"]}" alt="{escape(lane["label"], quote=True)}: {asset["plotted"]} exact-coordinate observations">',
-                      legend(lane), ('<figcaption><details><summary>map extent, attribution and method</summary>'+escape(map_caption(lane, asset))+'</details></figcaption>')+'</figure>']
+                      legend(lane, asset), ('<figcaption><details><summary>map extent, attribution and method</summary>'+escape(map_caption(lane, asset))+'</details></figcaption>')+'</figure>']
         parts += [h('Computed finding',3), p(finding(lane))]
         if lane['narrative']:
             parts += [h('Working assessment',3), p('Hypothesis, not an established finding: '+lane['narrative'])]

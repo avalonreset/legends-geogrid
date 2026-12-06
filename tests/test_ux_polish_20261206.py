@@ -136,6 +136,28 @@ class CleanCliErrorTests(unittest.TestCase):
     def test_bulk_runner_missing_prospects(self):
         self.assert_clean_failure(run_cli("tools/bulk_geogrid_runner.py", "--prospects", "does-not-exist.csv"))
 
+    def test_bulk_runner_cost_cap_refusal_clean_exit(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+            csv_path = Path(folder) / "prospects.csv"
+            out_dir = Path(folder) / "runs"
+            csv_path.write_text(
+                "business_name,keyword,center_lat,center_lng\n"
+                "Example Dental,dentist,40.0,-75.0\n",
+                encoding="utf-8",
+            )
+            proc = run_cli(
+                "tools/bulk_geogrid_runner.py",
+                "--prospects", str(csv_path),
+                "--output-root", str(out_dir),
+                "--execute",
+                "--diagnostic",
+                "--confirm-cost-usd", "0.0001",
+            )
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+            self.assertIn("error: Refusing to execute", proc.stderr)
+            self.assertIn("--confirm-cost-usd", proc.stderr)
+
     def test_lattice_sampling_missing_plan(self):
         self.assert_clean_failure(run_cli(
             "tools/lattice_sampling.py", "--source-plan", "does-not-exist.json", "--output", "out.json"))

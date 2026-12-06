@@ -26,6 +26,9 @@ Cosmi's Deli ranks in the top three at 38 of 513 search points around South Phil
 
 **Specification & local visibility guide:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit)
 
+<p align="center"><a href="https://www.youtube.com/watch?v=me_VMurBgMA"><img src="assets/youtube-launch-film.webp" width="100%" alt="Watch the 3-minute legends-geogrid launch film on YouTube"></a></p>
+<p align="center"><sub><strong>Launch film, 3:33.</strong> One 513-point scan of South Philadelphia, $0.92 in data, and the map it drew. The <a href="#walkthrough">31-minute walkthrough</a> covers every step.</sub></p>
+
 <p align="center"><img src="assets/cards/r1/slot-1-agent-handoff.svg" width="100%" alt="Agent handoff: paste this into Claude Code, Codex, or any coding agent and it does the setup"></p>
 
 ```text
@@ -179,6 +182,8 @@ Same title, different physical evidence, different rating. A human still validat
 <p align="center"><img src="assets/cards/r1/slot-5-saas-vs-geogrid.svg" width="100%" alt="Comparison: Monthly local rank SaaS versus Your own territory engine with legends-geogrid"></p>
 
 Looking for an open source Local Falcon alternative? Here is the trade. There is no hosted subscription dashboard and nothing runs behind your back on a schedule; in exchange you pay raw provider data costs (all 1,539 searches in the bundled 6-mile South Philadelphia study cost $0.92 in data, and a 10-mile study at 0.5-mile spacing is 1,249 points and 4,996 searches, about $3.00), keep every raw response on your own disk, and can inspect the evidence behind every pin.
+
+<a id="walkthrough"></a>
 
 Watch the full workflow walkthrough on YouTube below:
 

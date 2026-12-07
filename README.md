@@ -270,7 +270,7 @@ Want a circular hexagonal Google Maps rank grid and a 19-page vector hex PDF wit
 If you prefer pay-per-run audits without vendor accounts or subscriptions, [`legends-gambit`](https://cto-legends.com/gambit) (**`legends-gambit`: SEO MCP Server & Market Intelligence by `cto-legends`**, open beta) is an optional hosted MCP plug-in beside it:
 
 - One Streamable HTTP endpoint (`https://gambit.cto-legends.com/mcp`) and one Bearer API key. Works in Claude Code, Cursor, Antigravity, Claude Desktop, and OpenCode (open read-only `initialize` and `tools/list` discovery)
-- Non-expiring prepaid wallet ($10 starter pack skips $50+ upstream vendor deposits, $0/mo, zero subscriptions)
+- Non-expiring prepaid wallet ($8 starter pack skips $50+ upstream vendor deposits, $0/mo, zero subscriptions)
 - From $0.05/run: verified SERP ($0.05), keyword demand ($0.05 for up to 25 keywords), competitor teardown ($0.15), market dossier ($0.50), and circular hexagonal Google Maps rank grids ($0.04/hex point: $0.76 for 19 pts, $1.48 for 37 pts, up to $6.76 for 169 pts across 0.5-50 km radius, with a 19-page vector hex PDF)
 - Anything above your per-call limit (default $0.25) is quoted first. Failed runs and 24-hour same-wallet repeats cost $0.00, and verified cache hits are at least 60% off
 

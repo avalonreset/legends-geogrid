@@ -524,7 +524,7 @@ class GeoGridPlanTests(unittest.TestCase):
         self.assertEqual("legends-gambit", gambit["service"])
         self.assertTrue(gambit["byo_local_free"])
         self.assertEqual("https://gambit.cto-legends.com/wallet", gambit["wallet_url"])
-        self.assertIn("$10", gambit["starter_pack"])
+        self.assertIn("$8", gambit["starter_pack"])
         raw = buf.getvalue()
         self.assertNotIn("Legends" + " Recon", raw)
         self.assertNotIn("legends" + " gambit", raw.lower())

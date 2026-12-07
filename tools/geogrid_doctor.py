@@ -186,7 +186,7 @@ def main() -> int:
             "byo_local_free": True,
             "wallet_url": "https://gambit.cto-legends.com/wallet",
             "mcp_url": "https://gambit.cto-legends.com/mcp",
-            "starter_pack": "$10 starter pack (skips $50+ upstream deposits, $0/mo, non-expiring balance)",
+            "starter_pack": "$8 starter pack (skips $50+ upstream deposits, $0/mo, non-expiring balance)",
             "api_key_configured": gambit_key_present,
         }
         record_ok(
@@ -196,12 +196,12 @@ def main() -> int:
         if gambit_key_present:
             record_ok(
                 "legends-gambit (optional)",
-                "API key detected in env; MCP endpoint https://gambit.cto-legends.com/mcp ($10 starter pack, $0/mo)",
+                "API key detected in env; MCP endpoint https://gambit.cto-legends.com/mcp ($8 starter pack, $0/mo)",
             )
         else:
             record_ok(
                 "legends-gambit (optional)",
-                "Connect at https://gambit.cto-legends.com/wallet ($10 starter pack skips $50+ upstream deposits, $0/mo)",
+                "Connect at https://gambit.cto-legends.com/wallet ($8 starter pack skips $50+ upstream deposits, $0/mo)",
             )
 
     if sys.version_info >= (3, 11):

@@ -1,8 +1,8 @@
-# Current release: 0.2.9
+# Current release: 0.3.4
 
-The current release pairs the **Competitive Map Companion** (`index.html`, `src/companion.js`, plus the zero-daemon static HTML launcher `python tools/study.py --open`), **Local Leaders & neighbor-aware OKLab coloring**, **Strategy Room & Head-to-Head matchups**, **Territory Campaigns**, **Circular-Lattice sampling & nested radius composition**, and the **Business-Name Review (`Keyword stuffing`) workbench** (including the `0-5` `title-evidence-v1` concern confidence scale and historical report lead reconciliation) with business-first research, public GBP and website evidence, 3-5 justified search themes, decision-oriented PDF/HTML reports, and a persistent Markdown/JSON study library. Real reports default to free street maps; dark and white print modes share the same template. `study.py enhance` executes finer sampling within the existing footprint with eligible point reuse and incremental estimates.
+The current release pairs the **Competitive Map Companion** (`index.html`, `src/companion.js`, plus the zero-daemon static HTML launcher `python tools/study.py --open` with keyless OpenFreeMap Dark basemaps), **100% full-circle radial hexagonal honeycomb sampling** (with antimeridian longitude wrapping across all five grid generators), **30-layer marching-squares topography and Winnability relief**, **Local Leaders & neighbor-aware OKLab coloring**, **Strategy Room & Head-to-Head matchups**, **Territory Campaigns**, and the **Business-Name Review (`Keyword stuffing`) workbench** (migrated to Firecrawl `/v2/scrape` with dict guards and post-redirect URL validation, `0-5` `title-evidence-v1` concern confidence scale, and optional `legends-jev` optical checks) with business-first research, 3-5 justified search themes, OWASP CSV formula neutralization, 5-page vector-hex and multi-lane PDF/HTML strategy reports (with dense 30-step vs sparse legends), and a persistent Markdown/JSON study library. `study.py enhance` executes finer sampling within the existing footprint with eligible point reuse and incremental estimates.
 
-554 automated tests (152 Node viewer tests and 402 Python unit tests) and four offline report workflows passed, including Windows and Linux Python 3.11 and 3.12 CI. Agents remain responsible for semantic research and recommendation quality. See [release readiness](RELEASE_READINESS.md) for supported limits and [GitHub Releases](https://github.com/avalonreset/legends-geogrid/releases) for exact-commit verification receipts and downloads.
+Automated Python and Node test suites and offline report workflows pass across Windows, macOS, and Linux Python 3.11 and 3.12 CI. Agents remain responsible for semantic research and recommendation quality. See [release readiness](RELEASE_READINESS.md) for supported limits and [GitHub Releases](https://github.com/avalonreset/legends-geogrid/releases) for exact-commit verification receipts and downloads.
 
 
 ## Historical 0.3.0 record
@@ -56,9 +56,9 @@ The refresh passes 174 tests and four offline PDF workflows. The version and rel
 - There are no background daemons, historical trend charts, multi-user accounts, hosted service, or support SLA.
 - Scans represent bounded point observations, not certified market coverage or guaranteed ranking predictions.
 
-## Starter case study dataset (v0.3.3)
+## Starter case study dataset (v0.3.4)
 
-The bundled Cosmi's Deli starter case study (`src/data/cosmis-deli-philly-study.json`, `src/data/cosmis-deli-philly-campaign-research.json`, `src/data/cosmis-deli-philly-name-review.json`, and `examples/cosmis-deli-philly/report/report.pdf`) is a complete v0.3.3 South Philadelphia study for `Cosmi's Deli` (`1501 S 8th St, Philadelphia, PA 19147`, CID `16185332969118112427`), with 100% full circular honeycomb coverage:
+The bundled Cosmi's Deli starter case study (`src/data/cosmis-deli-philly-study.json`, `src/data/cosmis-deli-philly-campaign-research.json`, `src/data/cosmis-deli-philly-name-review.json`, and `examples/cosmis-deli-philly/report/report.pdf`) is a complete v0.3.4 South Philadelphia study for `Cosmi's Deli` (`1501 S 8th St, Philadelphia, PA 19147`, CID `16185332969118112427`), with 100% full circular honeycomb coverage:
 
 - Footprint: `6.0-mile` radius, `0.5-mile` uniform radial hexagonal honeycomb (`hex_radius`), `513` circular pins (100% coverage inside the radius, zero water pins dropped).
 - Queries (3 distinct themes): `sandwich shop`, `hoagie`, and `cheesesteak` (`1,539` shared search observations at `depth = 30`, `1,179` observed business profiles).

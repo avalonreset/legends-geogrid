@@ -66,7 +66,7 @@ Ask where a business ranks on Google Maps and the only accurate answer is two mo
 
 Google answers a map search from the coordinate where the searcher is standing. Change two words in the query and the list shifts again.
 
-The study bundled with `legends-geogrid v0.3.3` measured that around one real South Philadelphia deli using public Google Maps results. Cosmi's Deli sits at 1501 S 8th St, and all 513 search points surround it on a complete 6-mile circular honeycomb (0.5-mile spacing, 100% circular coverage with zero water pins dropped), each running three searches thirty results deep.
+The study bundled with `legends-geogrid v0.3.4` measured that around one real South Philadelphia deli using public Google Maps results. Cosmi's Deli sits at 1501 S 8th St, and all 513 search points surround it on a complete 6-mile circular honeycomb (0.5-mile spacing, 100% circular coverage with zero water pins dropped), each running three searches thirty results deep.
 
 For `hoagie`, Cosmi's Deli holds 13 first-place wins, 38 top-three pins, and 149 top-ten pins. For `sandwich shop` in the exact same neighborhoods, top-three drops to 7. For `cheesesteak`, visibility collapses past 1 mile (only 2 top-three pins).
 

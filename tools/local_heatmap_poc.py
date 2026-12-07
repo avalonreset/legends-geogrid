@@ -498,7 +498,7 @@ def parse_results(payload: dict[str, Any], points: list[GridPoint], args: argpar
 
 
 def rank_symbol(rank: int | None, is_center: bool = False) -> str:
-    if rank is None:
+    if rank is None or rank < 1:
         value = "-"
     elif rank <= 9:
         value = str(rank)
@@ -510,7 +510,8 @@ def rank_symbol(rank: int | None, is_center: bool = False) -> str:
 
 
 def rank_class(rank: int | None) -> str:
-    if rank is None:
+    # Rank 0 is a common provider sentinel for "not ranked".
+    if rank is None or rank < 1:
         return "rank-none"
     if rank == 1:
         return "rank-one"
@@ -550,7 +551,8 @@ def result_class(result: PointResult) -> str:
 
 
 def calculate_metrics(results: list[PointResult]) -> dict[str, Any]:
-    ranks = [result.rank for result in results if result.rank is not None and not result.error]
+    ranks = [result.rank for result in results
+             if result.rank is not None and result.rank >= 1 and not result.error]
     top3 = [rank for rank in ranks if rank <= 3]
     visible = [rank for rank in ranks if rank <= 10]
     total = len(results)

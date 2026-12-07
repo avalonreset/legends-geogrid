@@ -30,6 +30,18 @@ from local_heatmap_poc import (estimate_scan_cost, generate_grid, normalize, RAN
 DUPLICATE_STATUSES = {"duplicate", "reused-in-run", "duplicate-error"}
 
 
+def _csv_safe(value):
+    """Neutralise spreadsheet formulas in text cells (OWASP CSV injection).
+
+    A business name or keyword starting with =, +, -, @ (optionally after
+    spaces) would otherwise execute as a formula when the normalized CSV is
+    opened in a spreadsheet. Numbers keep their native type untouched.
+    """
+    if isinstance(value, str) and value.lstrip(" \t\r")[:1] in ("=", "+", "-", "@"):
+        return "'" + value
+    return value
+
+
 @dataclass(frozen=True)
 class ProspectScan:
     row_number: int
@@ -334,7 +346,7 @@ def normalized_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writeheader()
         # Keep the normalized CSV interface stable; nested provenance belongs in
         # the manifest, which carries hashes, artifact links, metrics and lineage.
-        writer.writerows({key: row.get(key, "") for key in fields} for row in rows)
+        writer.writerows({key: _csv_safe(row.get(key, "")) for key in fields} for row in rows)
 
 
 def render_vault_note(manifest: dict[str, Any]) -> str:
@@ -731,4 +743,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except (ValueError, OSError, KeyError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(2) from None

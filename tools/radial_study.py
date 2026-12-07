@@ -83,7 +83,8 @@ def generate_radial_points(
             dy_km = radius_km * math.cos(rad)
             dx_km = radius_km * math.sin(rad)
             lat = round(center_lat + (dy_km / lat_factor), 7)
-            lng = round(center_lng + (dx_km / lng_factor), 7)
+            # Wrap across the antimeridian into [-180, 180).
+            lng = round((center_lng + (dx_km / lng_factor) + 180.0) % 360.0 - 180.0, 7)
             tag = f"r{ring_idx}c{spoke_idx}"
             pt = runner.GridPoint(row=ring_idx, col=spoke_idx, lat=lat, lng=lng, tag=tag)
             points.append(pt)

@@ -8,10 +8,17 @@ from competitive_sampling import haversine_km
 MILE_KM = 1.609344
 
 
+def _wrap_lng(lng: float) -> float:
+    """Canonical longitude in [-180, 180); tangent-plane offsets can cross the antimeridian."""
+    return round((float(lng) + 180.0) % 360.0 - 180.0, 7)
+
+
 def radial_origins(lat: float, lng: float, radius_miles: float, spacing_miles: float) -> list[dict]:
     values = (lat, lng, radius_miles, spacing_miles)
-    if not all(math.isfinite(v) for v in values) or not -85 < lat < 85 or not -180 <= lng <= 180:
-        raise ValueError("Finite coordinates below polar latitudes required")
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError(f"lat, lng, radius and spacing must be finite numbers; got lat={lat!r}, lng={lng!r}, radius_miles={radius_miles!r}, spacing_miles={spacing_miles!r}")
+    if not -85 < lat < 85 or not -180 <= lng <= 180:
+        raise ValueError(f"lat must be > -85 and < 85 and lng within [-180, 180]; got lat={lat!r}, lng={lng!r}")
     if not 0 < radius_miles <= 100 or not 0 < spacing_miles <= radius_miles:
         raise ValueError("Require 0 < spacing <= radius <= 100 miles")
     n = math.ceil(radius_miles / spacing_miles)
@@ -22,7 +29,7 @@ def radial_origins(lat: float, lng: float, radius_miles: float, spacing_miles: f
     for y in range(-n, n + 1):
         for x in range(-n, n + 1):
             p_lat = round(lat + y * step, 7)
-            p_lng = round(lng + x * step / math.cos(math.radians(lat)), 7)
+            p_lng = _wrap_lng(lng + x * step / math.cos(math.radians(lat)))
             distance = haversine_km(lat, lng, p_lat, p_lng)
             if distance <= radius_miles * MILE_KM:
                 origins.append({"origin_id": f"r_{y+n:03}_{x+n:03}", "lat": p_lat, "lng": p_lng,
@@ -50,4 +57,7 @@ if __name__ == "__main__":
     parser.add_argument("--queries", type=int, default=4)
     parser.add_argument("--task-rate-usd", type=float, default=.0006, help="Standard queue default; Live explicitly uses 0.002")
     args = parser.parse_args()
-    print(json.dumps(estimate(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries, args.task_rate_usd), indent=2))
+    try:
+        print(json.dumps(estimate(args.lat, args.lng, args.radius_miles, args.spacing_miles, args.queries, args.task_rate_usd), indent=2, allow_nan=False))
+    except (ValueError, OSError) as exc:
+        parser.exit(2, f"error: {exc}\n")

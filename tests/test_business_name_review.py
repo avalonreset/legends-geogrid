@@ -512,7 +512,7 @@ class BusinessNameReviewTests(unittest.TestCase):
         self.assertEqual(rec["capture_provider"], "firecrawl")
         self.assertTrue(any(n["name"] == "Example Deli" for n in rec["names"]))
         req_sent = m_open.call_args[0][0]
-        self.assertEqual(req_sent.full_url, "https://api.firecrawl.dev/v1/scrape")
+        self.assertEqual(req_sent.full_url, "https://api.firecrawl.dev/v2/scrape")
         self.assertNotIn("fc-test-secret", json.dumps(rec))
 
     def test_optional_jev_signage_graceful_when_absent(self):

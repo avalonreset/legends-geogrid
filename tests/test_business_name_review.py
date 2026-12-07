@@ -493,7 +493,12 @@ class BusinessNameReviewTests(unittest.TestCase):
             "success": True,
             "data": {
                 "rawHtml": '<html><head><title>Example Deli</title><meta property="og:site_name" content="Example Deli"></head><body><h1>Example Deli</h1></body></html>',
-                "metadata": {"sourceURL": "https://example.test/", "title": "Example Deli", "ogSiteName": "Example Deli"},
+                "metadata": {
+                    "sourceURL": "https://example.test/",
+                    "url": "https://www.example.test/home",
+                    "title": "Example Deli",
+                    "ogSiteName": "Example Deli",
+                },
             },
         }
         class FakeResp:
@@ -505,15 +510,57 @@ class BusinessNameReviewTests(unittest.TestCase):
                 return json.dumps(fake_fc).encode("utf-8")
 
         with mock.patch.dict("os.environ", {"FIRECRAWL_API_KEY": "fc-test-secret"}, clear=False):
-            with mock.patch("business_name_review.public_url", side_effect=lambda u: u):
+            with mock.patch("business_name_review.public_url", side_effect=lambda u: u) as m_pub:
                 with mock.patch("urllib.request.urlopen", return_value=FakeResp()) as m_open:
                     rec = review.capture_site("https://example.test/", self.root, provider="firecrawl")
         self.assertEqual(rec["status"], "captured")
         self.assertEqual(rec["capture_provider"], "firecrawl")
+        self.assertEqual(rec["url"], "https://www.example.test/home")
+        self.assertEqual([c.args[0] for c in m_pub.call_args_list], ["https://example.test/", "https://www.example.test/home"])
         self.assertTrue(any(n["name"] == "Example Deli" for n in rec["names"]))
         req_sent = m_open.call_args[0][0]
         self.assertEqual(req_sent.full_url, "https://api.firecrawl.dev/v2/scrape")
         self.assertNotIn("fc-test-secret", json.dumps(rec))
+
+    def test_firecrawl_scrape_html_redirect_fallback_and_dict_guards(self):
+        from unittest import mock
+
+        class FakeResp:
+            def __init__(self, payload):
+                self.payload = payload
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                pass
+            def read(self, _n=-1):
+                return json.dumps(self.payload).encode("utf-8")
+
+        final_url_payload = {
+            "success": True,
+            "data": {
+                "html": "<h1>Fallback</h1>",
+                "metadata": {
+                    "sourceURL": "https://example.test/start",
+                    "finalUrl": "https://www.example.test/final",
+                },
+            },
+        }
+        with mock.patch("business_name_review.public_url", side_effect=lambda u: u) as m_pub:
+            with mock.patch("urllib.request.urlopen", return_value=FakeResp(final_url_payload)):
+                html, final_url, meta = review.firecrawl_scrape_html("https://example.test/start", "fc-test-secret")
+        self.assertEqual(html, "<h1>Fallback</h1>")
+        self.assertEqual(final_url, "https://www.example.test/final")
+        self.assertEqual(meta["finalUrl"], "https://www.example.test/final")
+        self.assertEqual([c.args[0] for c in m_pub.call_args_list], ["https://example.test/start", "https://www.example.test/final"])
+
+        non_dict_payload = {"success": True, "data": ["unexpected"]}
+        with mock.patch("business_name_review.public_url", side_effect=lambda u: u) as m_pub:
+            with mock.patch("urllib.request.urlopen", return_value=FakeResp(non_dict_payload)):
+                html, final_url, meta = review.firecrawl_scrape_html("https://example.test/raw", "fc-test-secret")
+        self.assertEqual(html, "")
+        self.assertEqual(final_url, "https://example.test/raw")
+        self.assertEqual(meta, {})
+        self.assertEqual([c.args[0] for c in m_pub.call_args_list], ["https://example.test/raw", "https://example.test/raw"])
 
     def test_optional_jev_signage_graceful_when_absent(self):
         from unittest import mock

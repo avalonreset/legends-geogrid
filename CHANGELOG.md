@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 - 2026-12-07
+
+- **Firecrawl v2 Scrape Migration & Post-Redirect Validation (`tools/business_name_review.py`, `tests/test_business_name_review.py`)**: migrate website branding capture from the deprecated Firecrawl `/v1/scrape` endpoint to `/v2/scrape`, guard dict types on `data` and `metadata`, and prefer post-redirect `metadata.url` (then `finalUrl`, then `sourceURL`) so `public_url` validates and records the resolved destination URL (PR #5).
+- **Antimeridian Wrapping, Rank Bounds, CSV Safety, Clean CLI Errors & Dense Report Legends (`src/main.js`, `tools/bulk_geogrid_runner.py`, `tools/competitive_export.py`, `tools/decision_brief.py`, `tools/geogrid_plan.py`, `tools/hex_demo.py`, `tools/hex_sampling.py`, `tools/lattice_sampling.py`, `tools/local_heatmap_poc.py`, `tools/radial_study.py`, `tools/radius_sampling.py`, `tools/strategy_report.py`, `tests/test_ux_polish_20261206.py`)**: wrap longitudes cleanly across the antimeridian in all five grid generators, reject non-positive and out-of-range ranks outside `1..30`, neutralize OWASP CSV formula prefixes in web and Python exports, enforce `allow_nan=False` and clean exit-2 CLI validation errors, and render dense 30-step vs sparse strategy report legends with regression coverage (PR #5).
+- **Docs & Onboarding Updates (`README.md`, `assets/youtube-launch-film.webp`, `tools/geogrid_doctor.py`, `tests/test_geogrid_plan.py`)**: add the YouTube launch film poster link near the top of `README.md` (PR #3) and update the Gambit starter pack copy to `$8` (PR #4).
+
 ## 0.3.3 - 2026-11-28
 
 - **Remove All Water/River/Ocean Pin Clipping (`tools/geogrid_plan.py`, `tools/report_hex_topo.py`, `tools/report_builder.py`, `tools/report_companion_intel.py`, `src/companion-app.js`, `src/main.js`)**: remove `WATER_CLIPPING_THRESHOLD`, `is_point_on_water`, coastal rim probe rotation (`coastal_rim_adjusted`), `coastal_clipped` / `land_clipping_recommended` planner flags, and coastline polygon map cutouts so every radial hexagonal lattice study collects and represents 100% of pins inside the requested circle whenever DataForSEO returns data (zero skipped water pins). Cosmetic avoid-zone overlays remain supported in Campaigns without omitting any pin.

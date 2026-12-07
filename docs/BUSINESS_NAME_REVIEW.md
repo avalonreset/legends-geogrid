@@ -169,9 +169,11 @@ Each case retains:
      storefront, and fetches through the official Street View Static API for local
      ephemeral inspection only (API keys are never written into manifest or export
      JSON, and Street View imagery is never bundled into public repositories).
-   - **Website capture via Firecrawl:** Set `FIRECRAWL_API_KEY` (or install
-     `legends-firecrawl`) so `websites` runs behind managed proxies with JavaScript
-     rendering, reducing blocks on Cloudflare-protected or SPA business sites.
+   - **Website capture via Firecrawl (`/v2/scrape`):** Set `FIRECRAWL_API_KEY` (or install
+     `legends-firecrawl`) so `websites` scrapes via Firecrawl `/v2/scrape` behind managed
+     proxies with JavaScript rendering and post-redirect URL validation (`metadata.url`,
+     then `finalUrl`, then `sourceURL`), reducing blocks on Cloudflare-protected or SPA
+     business sites.
    - **Optional `legends-jev` Optical Accelerator (`--jev`)**:
      - The pipeline works 100% standalone without `legends-jev` using agent multimodal
        file reading.

@@ -1,6 +1,6 @@
 # Cosmi's Deli (South Philadelphia) Starter Study
 
-This bundled public-data case study ships with `legends-geogrid v0.3.3` so you can explore every interactive view and the 30-layer vector-hex PDF report without API keys or spend.
+This bundled public-data case study ships with `legends-geogrid v0.3.4` so you can explore every interactive view and the 30-layer vector-hex PDF report without API keys or spend.
 
 ## Study summary
 

@@ -9,7 +9,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-ff0000?style=flat-square&labelColor=000000)](#reference)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff0000?style=flat-square&labelColor=000000)](LICENSE)
 
-Cosmi's Deli ranks in the top three at 38 of 513 search points around South Philadelphia for `hoagie`, 7 for `sandwich shop`, and 2 for `cheesesteak`. Ask a single-point rank tracker where that business stands on Google Maps and it gives you one number that hides the other 512 neighborhoods.
+Cosmi's Deli ranks in the top three at 38 of 513 search points around South Philadelphia for `hoagie`, 7 for `sandwich shop`, and 2 for `cheesesteak`. Ask a single-point rank tracker where that business stands on Google Maps and it gives you one number. The other 512 points never show up.
 
 <br>
 
@@ -22,7 +22,7 @@ Cosmi's Deli ranks in the top three at 38 of 513 search points around South Phil
 
 **The human is the controller. The agents do the operating.**
 
-`legends-geogrid` turns your coding agent into a local rank tracker, **radial hexagonal lattice** Google Maps engine, storefront signage and branding auditor, and 30-layer vector-hex PDF strategy studio. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
+`legends-geogrid` is an open-source Google Maps rank tracker that your coding agent runs for you. It measures a business from every point on a **radial hexagonal lattice**, 30 results deep, then draws the territory: who wins where, which ground is winnable, and whether the keywords in a rival's map name appear on the sign above their door. Studies open as an interactive studio or a 30-layer vector-hex PDF. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
 
 **Specification & local visibility guide:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit)
 
@@ -94,7 +94,7 @@ So which one is its rank? Any single number has to pick one of those maps and th
 
 ### Why paying for square rank grids is a geometric tax
 
-Every major local SEO SaaS tool still sells you **square coordinate grids** because a nested `for x / for y` loop is easy to code, not because markets are square. Real trade areas radiate outward from a storefront in circles, and square grids punish you on both accuracy and cost at the same time:
+Square coordinate grids are the default in local rank tracking because a nested `for x / for y` loop is easy to code. Markets are not square. Real trade areas radiate outward from a storefront in circles, and a square grid costs you on accuracy and on price at the same time:
 
 - **21.5% of every square grid is wasted corner deadweight.** The four corners of a square sit **41.4% farther** (`sqrt(2)`) from your storefront than the north, south, east, and west edges. More than 1 in 5 pins you pay for sits outside your actual target radius in distant corner zip codes, dragging down your average rank and Share of Local Voice with irrelevant outer-ring noise.
 - **Square grids have +41.4% diagonal blind spots.** Each interior pin in a square grid has only 4 close neighbors; diagonal neighbors sit 41.4% farther apart, leaving uneven blind pockets between diagonal pins (worst-case blind spot `0.707s`). In a **radial hexagonal lattice** (circular honeycomb), every interior pin has **6 equidistant neighbors at 60-degree symmetry**, cutting the worst-case blind spot by **18.4%** at the same spacing (`0.577s`) or **12.3%** at the same pin density.
@@ -501,7 +501,7 @@ Paste the [agent handoff block](#top) at the top of this page into your coding a
 
 <p align="center"><a href="https://github.com/stars/avalonreset/lists/cto-legends"><img src="assets/cards/r1/slot-collection-star-shrine.svg" width="100%" alt="GitHub Star List: The complete cto-legends collection on one page. Bookmark or star the router and every module from a single GitHub list."></a></p>
 
-Running a multi-location business or agency and want circular-lattice territory intelligence and Street View signage dossiers applied directly to your markets? Message Avalon Reset at [cto-legends.com/dm](https://cto-legends.com/dm). The desk is async, so the conversation starts the moment you write and nobody forces you onto a sales call.
+Running a multi-location business or an agency and want this kind of territory study applied to your own markets? Message Avalon Reset at [cto-legends.com/dm](https://cto-legends.com/dm) by text or voice note. It is free, and it goes straight to his desk.
 
 <p align="center"><a href="https://cto-legends.com/dm"><img src="assets/cards/r1/slot-7-message-avalon-reset.svg" width="100%" alt="Want this way of working applied to your own stack? Message Avalon Reset at cto-legends.com/dm"></a></p>
 

@@ -22,7 +22,7 @@ Cosmi's Deli ranks in the top three at 38 of 513 search points around South Phil
 
 **The human is the controller. The agents do the operating.**
 
-`legends-geogrid` is an open-source Google Maps rank tracker that your coding agent runs for you. It measures a business from every point on a **radial hexagonal lattice**, 30 results deep, then draws the territory: who wins where, which ground is winnable, and whether the keywords in a rival's map name appear on the sign above their door. Studies open as an interactive studio or a 30-layer vector-hex PDF. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
+`legends-geogrid` is an open-source Google Maps rank tracker that your coding agent runs for you. It measures a business from every point on a **radial hexagonal lattice**, 30 results deep, then draws the territory: who wins where, which ground is winnable, and whether the keywords in a rival's map name appear on the sign above their door. Every study opens as an interactive studio, and radial hex-lattice (`hex_radius`) studies also export a 30-layer vector-hex PDF. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
 
 **Specification & local visibility guide:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit)
 
@@ -223,7 +223,7 @@ Read the South Philadelphia report at [`examples/cosmis-deli-philly/report/repor
 | Keyword stuffing | Whether any `#1` winner's GBP title contradicts its storefront signage, captured website branding, logo, or official Street View link |
 | Strategy Room | Executive summary beside the map: grounded agent campaign plans, `Where not to spend` avoid zones, radial reach matrix, and head-to-head rival matchups |
 | Photo Lightbox | Full-size inspection of provider GBP storefront photos and logos |
-| Vector-hex PDF report | Offline 30-layer marching-squares topography and full circular Local Leaders hex grid generated via `tools/report_builder.py --hex-study` |
+| Vector-hex PDF report | Offline 30-layer marching-squares topography and full circular Local Leaders hex grid generated via `tools/report_builder.py --hex-study` (`hex_radius` studies only; other geometries use the multi-lane PDF/HTML report) |
 
 <br>
 

@@ -24,7 +24,7 @@ Cosmi's Deli ranks in the top three at 38 of 513 search points around South Phil
 
 `legends-geogrid` is an open-source Google Maps rank tracker that your coding agent runs for you. It measures a business from every point on a **radial hexagonal lattice**, 30 results deep, then draws the territory: who wins where, which ground is winnable, and whether the keywords in a rival's map name appear on the sign above their door. Every study opens as an interactive studio, and radial hex-lattice (`hex_radius`) studies also export a 30-layer vector-hex PDF. Clone the repository or install it through [`cto-legends`](https://github.com/avalonreset/cto-legends), and the complete 513-point South Philadelphia study opens in your browser with no API keys and zero spend.
 
-**Specification & local visibility guide:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit)
+**Interactive demo & specification:** [Live GeoGrid Demo](https://cto-legends.com/geogrid-demo) · [legends-geogrid vs Local Falcon](https://cto-legends.com/compare/legends-geogrid-vs-local-falcon) · [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) · [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog/ai-visibility-audit)
 
 <p align="center"><a href="https://www.youtube.com/watch?v=me_VMurBgMA"><img src="assets/youtube-launch-film.webp" width="100%" alt="Watch the 3-minute legends-geogrid launch film on YouTube"></a></p>
 <p align="center"><sub><strong>Launch film, 3:33.</strong> One 513-point scan of South Philadelphia, $0.92 in data, and the map it drew. The <a href="#walkthrough">31-minute walkthrough</a> covers every step.</sub></p>
@@ -181,7 +181,7 @@ Same title, different physical evidence, different rating. A human still validat
 
 <p align="center"><img src="assets/cards/r1/slot-5-saas-vs-geogrid.svg" width="100%" alt="Comparison: Monthly local rank SaaS versus Your own territory engine with legends-geogrid"></p>
 
-Looking for an open source Local Falcon alternative? Here is the trade. There is no hosted subscription dashboard and nothing runs behind your back on a schedule; in exchange you pay raw provider data costs (all 1,539 searches in the bundled 6-mile South Philadelphia study cost $0.92 in data, and a 10-mile study at 0.5-mile spacing is 1,249 points and 4,996 searches, about $3.00), keep every raw response on your own disk, and can inspect the evidence behind every pin.
+Looking for an open source Local Falcon alternative? Here is the trade. There is no hosted subscription dashboard and nothing runs behind your back on a schedule; in exchange you pay raw provider data costs (all 1,539 searches in the bundled 6-mile South Philadelphia study cost $0.92 in data, and a 10-mile study at 0.5-mile spacing is 1,249 points and 4,996 searches, about $3.00), keep every raw response on your own disk, and can inspect the evidence behind every pin. See the full side-by-side breakdown in [legends-geogrid vs Local Falcon](https://cto-legends.com/compare/legends-geogrid-vs-local-falcon), or explore the interactive 513-pin map in your browser at [cto-legends.com/geogrid-demo](https://cto-legends.com/geogrid-demo).
 
 <a id="walkthrough"></a>
 
@@ -508,6 +508,7 @@ Running a multi-location business or an agency and want this kind of territory s
 ---
 
 **Specification & benchmarks on cto-legends.com:**
+- **Interactive demo & comparison:** [Live GeoGrid Demo](https://cto-legends.com/geogrid-demo) · [legends-geogrid vs Local Falcon](https://cto-legends.com/compare/legends-geogrid-vs-local-falcon)
 - **Module specification & architecture matrix:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid)
-- **Related engineering dispatches:** [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog?post=ai-visibility-audit) · [How to Choose MCP vs CLI Tools Without Context Bloat](https://cto-legends.com/blog?post=mcp-vs-cli) · [AI Agent Governance: Markdown Knowledge Base & Vault Architecture](https://cto-legends.com/blog?post=ai-agent-governance)
-- **Ecosystem hub:** [cto-legends.com/home](https://cto-legends.com/home)
+- **Related engineering dispatches:** [The 60-Minute AI Visibility Audit and Fix Scorecard](https://cto-legends.com/blog/ai-visibility-audit) · [How to Choose MCP vs CLI Tools Without Context Bloat](https://cto-legends.com/blog/mcp-vs-cli) · [AI Agent Governance: Markdown Knowledge Base & Vault Architecture](https://cto-legends.com/blog/ai-agent-governance)
+- **Ecosystem hub:** [cto-legends.com](https://cto-legends.com/)

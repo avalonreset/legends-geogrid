@@ -185,4 +185,23 @@ class BasemapTests(unittest.TestCase):
         payload = json.loads(output)
         self.assertEqual(payload['google_maps_key'], {'present': True, 'source': 'env'})
 
+    def test_maplibre_cdn_pin_uses_hardened_v5_umd_and_matches_street_html(self):
+        import local_heatmap_poc as local
+        from report_basemaps import MAPLIBRE_JS
+        from report_street_html import street_map_panel
+
+        expected_js = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js'
+        expected_css = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css'
+        self.assertEqual(expected_js, MAPLIBRE_JS)
+
+        args = local.parse_args(['--keyword', 'pizza', '--target-name', 'Example', '--center-lat', '40', '--center-lng', '-75'])
+        points = local.generate_grid(40, -75, 3, 1)
+        results = [local.PointResult(p, 1, None, [], status='found') for p in points]
+        fragment = street_map_panel(args, results)
+        self.assertIn(f'<script src="{expected_js}"></script>', fragment)
+        self.assertIn(f'<link rel="stylesheet" href="{expected_css}">', fragment)
+
+        notices = (Path(__file__).resolve().parents[1] / 'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
+        self.assertIn('5.24.2', notices)
+
 if __name__=='__main__':unittest.main()

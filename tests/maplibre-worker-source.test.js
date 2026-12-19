@@ -30,3 +30,16 @@ test('the inline worker module re-exports classicWorkerSource and probes Worker 
   assert.match(source, /URL\.revokeObjectURL\?\.\(url\)/)
   assert.match(source, /Web Workers are unavailable in this browser\./)
 })
+
+test('maplibre-gl 6.23.0 pin, notices, and built static runtime stay aligned', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const installed = JSON.parse(readFileSync(new URL('../node_modules/maplibre-gl/package.json', import.meta.url), 'utf8'))
+  const notices = readFileSync(new URL('../THIRD_PARTY_NOTICES.md', import.meta.url), 'utf8')
+  const runtime = readFileSync(new URL('../assets/companion-runtime.js', import.meta.url), 'utf8')
+  assert.equal(pkg.dependencies['maplibre-gl'], '6.23.0')
+  assert.equal(installed.version, '6.23.0')
+  assert.ok(notices.includes('### MapLibre GL JS 6.23.0'))
+  assert.ok(notices.includes('https://github.com/maplibre/maplibre-gl-js/tree/v6.23.0'))
+  assert.ok(runtime.includes('#maplibre-gl-worker.cjs'), 'built static runtime preserves classic-worker blob suffix')
+  assert.ok(runtime.includes('6.23.0'), 'built static runtime bundles maplibre-gl 6.23.0')
+})

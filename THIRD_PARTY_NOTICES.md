@@ -39,10 +39,10 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### MapLibre GL JS 6.15.0 and its worker (bundled in the embeddable viewer)
+### MapLibre GL JS 6.23.0 and its worker (bundled in the embeddable viewer)
 
 - Project: https://maplibre.org/
-- Source: https://github.com/maplibre/maplibre-gl-js/tree/v6.15.0
+- Source: https://github.com/maplibre/maplibre-gl-js/tree/v6.23.0
 - License: BSD 3-Clause
 
 `dist-viewer/geogrid-viewer.js` embeds the library and `dist-viewer/geogrid-viewer-worker.js` is its unmodified worker file.
@@ -301,7 +301,7 @@ Fresh scans use the separately installed [legends-dataforseo](https://github.com
 
 ## Optional report street maps
 
-- [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js), BSD 3-Clause, is loaded from a version-pinned CDN for street-map rendering.
+- [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js), BSD 3-Clause, is loaded from a version-pinned CDN (`5.24.2`) for street-map rendering.
 - [Playwright](https://github.com/microsoft/playwright-python), Apache-2.0, controls Chromium for optional PDF basemap acquisition; browser distributions retain their own notices.
 - [OpenFreeMap](https://openfreemap.org/) supplies hosted vector maps. Rendered images preserve OpenFreeMap, OpenMapTiles, and OpenStreetMap contributor attribution and the OpenStreetMap copyright URL.
 - Google Static Maps is optional and subject to Google's separate service terms and billing. Its images and embedded credits remain intact.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 - 2026-12-19
+
+- **MapLibre GL JS 6.23.0 Upgrade (`package.json`, `pnpm-lock.yaml`, `assets/companion-runtime.js`, `assets/companion-runtime.css`, `THIRD_PARTY_NOTICES.md`, `docs/VIEWER.md`)**: upgrade the bundled MapLibre GL JS dependency from `6.15.0` to `6.23.0` and rebuild the zero-daemon static Companion runtime and embeddable `geogrid-viewer/v1` bundle. Picks up upstream `file://`, sandboxed iframe, and `srcdoc` iframe load fixes (`#8912`, `#9254`), `load`/`idle` resolution on 404 final tiles (`#9198`), WebGL context-loss, GPU texture, and terminated worker GC cleanup (`#9107`, `#9175`, `#8969`, `#9393`, `#9360`, `#9261`), cached parent/child zoom-out tile fallbacks (`#9090`, `#9140`), and attribution/TileJSON sanitization (`#9128`), while preserving the classic-worker and CSP-safe `geogrid-viewer-worker.js` invariants.
+- **Report Basemap CDN Hardening (`tools/report_basemaps.py`, `tools/report_street_html.py`, `THIRD_PARTY_NOTICES.md`)**: bump the pinned UMD CDN asset `MAPLIBRE_JS` from `maplibre-gl@5.6.1` to `maplibre-gl@5.24.2` to include upstream attribution, TileJSON, and `__proto__` hardening (`#9330`) while preserving UMD `<script>` compatibility for Playwright PDF basemap capture and standalone HTML street panels.
+- **Regression Coverage & Version Parity (`tests/maplibre-worker-source.test.js`, `tests/test_report_basemaps.py`, `tests/test_companion_file_origin.py`, `tests/cartographic.test.js`, `CITATION.cff`, `tools/business_name_review.py`, `tools/report_hex_topo.py`)**: add hermetic pin, runtime classic-worker, basemap switch, and `srcdoc` iframe regression tests and align package/citation/tool version strings to `0.3.5`.
+
 ## 0.3.4 - 2026-12-07
 
 - **Firecrawl v2 Scrape Migration & Post-Redirect Validation (`tools/business_name_review.py`, `tests/test_business_name_review.py`)**: migrate website branding capture from the deprecated Firecrawl `/v1/scrape` endpoint to `/v2/scrape`, guard dict types on `data` and `metadata`, and prefer post-redirect `metadata.url` (then `finalUrl`, then `sourceURL`) so `public_url` validates and records the resolved destination URL (PR #5).

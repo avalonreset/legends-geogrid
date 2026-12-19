@@ -1,6 +1,6 @@
 {
   "name": "legends-geogrid",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "type": "module",
   "description": "legends-geogrid: open-source Google Maps rank checker, circular-lattice local rank tracker, Street View signage audit studio, and vector PDF strategy report engine.",
   "license": "MIT",
@@ -36,7 +36,7 @@
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "leaflet": "^1.9.4",
-    "maplibre-gl": "6.15.0"
+    "maplibre-gl": "6.23.0"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",

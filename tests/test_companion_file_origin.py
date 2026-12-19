@@ -27,13 +27,14 @@ except ImportError:  # pragma: no cover - optional report dependency
     sync_playwright = None
 
 BACKGROUND = (18, 52, 86)
+ALT_BACKGROUND = (28, 92, 64)
 FILL = (200, 30, 170)
 OFM_OPTIONS = ["ofm-fiord", "ofm-dark", "ofm-liberty", "ofm-positron"]
 # Headless Chromium without a GPU renders WebGL through SwiftShader.
 CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 
 
-def hermetic_style() -> dict:
+def hermetic_style(background: tuple[int, int, int] = BACKGROUND) -> dict:
     # A GeoJSON source makes MapLibre parse geometry in its worker, so a rendered fill proves the worker ran.
     north = [[[-80.0, 39.93], [-70.0, 39.93], [-70.0, 45.0], [-80.0, 45.0], [-80.0, 39.93]]]
     return {
@@ -41,7 +42,7 @@ def hermetic_style() -> dict:
         "sources": {"north": {"type": "geojson", "data": {"type": "Feature", "properties": {},
                                                           "geometry": {"type": "Polygon", "coordinates": north}}}},
         "layers": [
-            {"id": "bg", "type": "background", "paint": {"background-color": "rgb(%d,%d,%d)" % BACKGROUND}},
+            {"id": "bg", "type": "background", "paint": {"background-color": "rgb(%d,%d,%d)" % background}},
             {"id": "north", "type": "fill", "source": "north", "paint": {"fill-color": "rgb(%d,%d,%d)" % FILL}},
         ],
     }
@@ -79,8 +80,9 @@ class CompanionFileOriginTest(unittest.TestCase):
                 return route_obj.continue_()
             remote.append(url)
             if url.startswith("https://tiles.openfreemap.org/styles/"):
+                bg = ALT_BACKGROUND if url.endswith("/liberty") else BACKGROUND
                 return route_obj.fulfill(status=200, content_type="application/json",
-                                         headers={"access-control-allow-origin": "*"}, body=json.dumps(hermetic_style()))
+                                         headers={"access-control-allow-origin": "*"}, body=json.dumps(hermetic_style(bg)))
             return route_obj.abort()
 
         page.route("**/*", route)
@@ -133,6 +135,74 @@ class CompanionFileOriginTest(unittest.TestCase):
             self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('#map')).backgroundColor"), "rgb(8, 8, 8)")
             self.assertFalse(page.evaluate("!!document.querySelector('#map .leaflet-tile')"), "no raster tiles are shown")
             self.assertTrue(page.evaluate("!!document.querySelector('#map canvas.ranking-canvas')"), "ranking evidence stays on the map")
+            self.assertEqual(problems, [])
+        finally:
+            page.close()
+
+    def test_file_origin_basemap_switch_cycles_styles_cleanly(self):
+        page, state, remote, problems = self.open()
+        try:
+            self.assertEqual(state, "ready")
+            for style_id, style_name in (("ofm-fiord", "fiord"), ("ofm-liberty", "liberty"), ("ofm-positron", "positron")):
+                page.select_option("#basemap", style_id)
+                settled = ""
+                for _ in range(160):
+                    settled = page.evaluate("document.querySelector('#map')?.dataset.basemapState || ''")
+                    if settled in ("ready", "error") and f"https://tiles.openfreemap.org/styles/{style_name}" in remote:
+                        break
+                    time.sleep(0.1)
+                self.assertEqual(settled, "ready", f"switch to {style_id} ended in {settled!r}; errors={problems}")
+                self.assertIn(f"https://tiles.openfreemap.org/styles/{style_name}", remote)
+                if style_id == "ofm-liberty":
+                    time.sleep(0.5)
+                    pixels = self.map_pixels(page)
+                    share = lambda rgb: sum(1 for p in pixels if all(abs(a - b) <= 6 for a, b in zip(p, rgb))) / len(pixels)
+                    self.assertGreater(share(ALT_BACKGROUND), 0.02, "switched liberty style background is painted")
+                    self.assertGreater(share(FILL), 0.02, "switched style keeps worker-parsed GeoJSON fill")
+            self.assertEqual([u for u in remote if "tile.openstreetmap.org" in u], [])
+            self.assertEqual(problems, [])
+        finally:
+            page.close()
+
+    def test_srcdoc_iframe_renders_openfreemap_without_errors(self):
+        page = self.browser.new_page(viewport={"width": 1400, "height": 900})
+        remote, problems = [], []
+        page.on("pageerror", lambda error: problems.append(str(error)))
+
+        def route(route_obj):
+            url = route_obj.request.url
+            if url.startswith(("file:", "blob:", "data:", "about:")):
+                return route_obj.continue_()
+            remote.append(url)
+            if url.startswith("https://tiles.openfreemap.org/styles/"):
+                return route_obj.fulfill(status=200, content_type="application/json",
+                                         headers={"access-control-allow-origin": "*"}, body=json.dumps(hermetic_style()))
+            return route_obj.abort()
+
+        page.route("**/*", route)
+        try:
+            companion_html = (Path(self.tmp.name) / "companion.html").read_text(encoding="utf-8")
+            page.set_content("<!doctype html><html><body style='margin:0'><iframe id='embed' style='width:1400px;height:900px;border:0'></iframe></body></html>")
+            page.evaluate(
+                """html => new Promise(resolve => {
+                    const el = document.getElementById('embed');
+                    el.addEventListener('load', () => resolve(true), { once: true });
+                    el.srcdoc = html;
+                })""",
+                companion_html,
+            )
+            frame = page.frame_locator("#embed").locator("#map")
+            state = ""
+            for _ in range(240):
+                state = frame.get_attribute("data-basemap-state") or ""
+                if state in ("ready", "error"):
+                    break
+                time.sleep(0.125)
+            status = page.frame_locator("#embed").locator("#basemap-status p").text_content()
+            self.assertEqual(state, "ready", f"srcdoc basemap state {state!r}; status {status!r}; requests {remote}; errors {problems}")
+            self.assertGreater(page.frame_locator("#embed").locator("#map canvas.maplibregl-canvas").count(), 0)
+            self.assertIn("https://tiles.openfreemap.org/styles/dark", remote)
+            self.assertEqual([u for u in remote if "tile.openstreetmap.org" in u], [])
             self.assertEqual(problems, [])
         finally:
             page.close()

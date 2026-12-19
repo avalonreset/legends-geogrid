@@ -12,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-MAPLIBRE_JS = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js'
+MAPLIBRE_JS = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js'
 OPEN_STYLES = {'geogrid': 'liberty', 'light': 'positron'}
 OPEN_CREDIT = 'OpenFreeMap | © OpenMapTiles | © OpenStreetMap contributors'
 SETUP = 'Install requirements-basemaps.txt, then run: python -m playwright install chromium. See docs/BASEMAPS.md.'

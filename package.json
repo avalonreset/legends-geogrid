@@ -41,7 +41,7 @@
   "devDependencies": {
     "jsdom": "^31.0.1",
     "postcss": "^8.5.18",
-    "vite": "^8.2.4"
+    "vite": "^8.3.7"
   },
   "pnpm": {
     "overrides": {

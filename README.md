@@ -9,6 +9,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-ff0000?style=flat-square&labelColor=000000)](#reference)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff0000?style=flat-square&labelColor=000000)](LICENSE)
 
+[![CTO Legends Module](https://img.shields.io/badge/cto--legends-module%20spec%20%26%20handoff-ff0000?style=flat-square&labelColor=000000)](https://cto-legends.com/modules/legends-geogrid) **Live module spec:** [cto-legends.com/modules/legends-geogrid](https://cto-legends.com/modules/legends-geogrid) | **513-pin demo:** [cto-legends.com/geogrid-demo](https://cto-legends.com/geogrid-demo) | **Free AI grader:** [cto-legends.com/grade](https://cto-legends.com/grade)
+
 Cosmi's Deli ranks in the top three at 38 of 513 search points around South Philadelphia for `hoagie`, 7 for `sandwich shop`, and 2 for `cheesesteak`. Ask a single-point rank tracker where that business stands on Google Maps and it gives you one number. The other 512 points never show up.
 
 <br>

@@ -363,8 +363,19 @@ export const RankCanvasLayer = L.Layer.extend({
   },
   // Campaigns overlays: { holdPlateau, thinHoldParts, fortressRegions, detachedRegions, serviceGapRegion, seams, animateSeams, dimRelief, isolateLayer, selectedPlayId, selectedAvoidId } or null.
   setCampaignOverlay(overlay, redraw = true) {
+    const hadAnimatedSeams = Boolean(this.campaignOverlay?.animateSeams && this.campaignOverlay?.seams?.length)
     this.campaignOverlay = overlay || null
     if (overlay?.seams?.length) this.seams = overlay.seams
+    const hasAnimatedSeams = Boolean(this.campaignOverlay?.animateSeams && this.campaignOverlay?.seams?.length)
+    if (hadAnimatedSeams && !hasAnimatedSeams) {
+      cancelAnimationFrame(this.campaignSeamAnimFrame)
+      this.campaignSeamAnimFrame = 0
+      if (this.rankOneCanvas) {
+        const prevW = this.rankOneCanvas.width
+        this.rankOneCanvas.width = 0
+        this.rankOneCanvas.width = prevW
+      }
+    }
     if (redraw) this.draw()
   },
   // Keyword stuffing overlays: { primaryTop10Parts, inheritIds } or null.

@@ -207,6 +207,37 @@ class CompanionFileOriginTest(unittest.TestCase):
         finally:
             page.close()
 
+    def test_campaign_flip_seams_clear_when_leaving_campaigns_view(self):
+        # Regression: disabling animated campaign flip seams or switching views under software
+        # WebGL (SwiftShader) must fully clear rank-one-canvas with zero stale seam strokes.
+        page, state, _remote, problems = self.open()
+        try:
+            self.assertEqual(state, "ready")
+            count_rank_one_px = """() => {
+                const c = document.querySelector('#map canvas.rank-one-canvas');
+                if (!c) return -1;
+                const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+                let n = 0;
+                for (let i = 3; i < d.length; i += 4) if (d[i] > 20) n++;
+                return n;
+            }"""
+            page.locator('.view-tabs button[data-view="campaigns"]').click()
+            page.wait_for_timeout(300)
+            page.locator("#contested-ground").click()
+            page.wait_for_timeout(400)
+            self.assertGreater(page.evaluate(count_rank_one_px), 0, "animated flip seams should paint on Campaigns")
+
+            page.locator('.view-tabs button[data-view="keyword-stuffing"]').click()
+            page.wait_for_timeout(400)
+            self.assertEqual(page.evaluate(count_rank_one_px), 0, "flip seams must clear on Keyword stuffing")
+
+            page.locator('.view-tabs button[data-view="visibility"]').click()
+            page.wait_for_timeout(400)
+            self.assertEqual(page.evaluate(count_rank_one_px), 0, "flip seams must stay clear on Rankings")
+            self.assertEqual(problems, [])
+        finally:
+            page.close()
+
     @staticmethod
     def map_pixels(page):
         from PIL import Image
